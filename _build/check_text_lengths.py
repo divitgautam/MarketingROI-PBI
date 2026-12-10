@@ -6,6 +6,7 @@ For every dynamic title / change-line measure it takes the longest text over eac
 allows (all, one channel, one objective, one month, an empty selection, Organic only, donor x recipient), and compares it with the bound that
 build_report.py wrote to check_config.json. Exit 1 if any measure is longer than declared."""
 import json, re, subprocess, sys
+sys.stdout.reconfigure(encoding="utf-8")
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -28,7 +29,7 @@ for g, cols in GROUPS.items():
 # one EVALUATE (pbi returns only the first result set): every group's maxima stacked with UNION
 dax = "EVALUATE\n" + "\n".join(parts) + "\nRETURN UNION ( " + ", ".join(f"r_{g}" for g in GROUPS) + " )"
 (HERE / "text_lengths.dax").write_text(dax, encoding="utf-8")
-p = subprocess.run(["pbi", "--json", "dax", "execute", "--file", str(HERE / "text_lengths.dax")], capture_output=True, text=True, encoding="utf-8")
+p = subprocess.run(["pbi", "--json", "dax", "execute", "--file", str(HERE / "text_lengths.dax")], capture_output=True, text=True, encoding="utf-8", env={**__import__("os").environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
 out = p.stdout + p.stderr
 longest = {}
 SCOPE = {}

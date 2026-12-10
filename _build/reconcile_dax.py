@@ -48,7 +48,7 @@ rows = ",\n  ".join((f'ROW ( "i", {i}, "v", FORMAT ( {e}, "0.000000000" ) & "" )
                     for i, (_, e, _, tol) in enumerate(CHECKS))
 q = ROOT / "_build" / "reconcile_dax.dax"
 q.write_text(f"EVALUATE UNION (\n  {rows}\n)\n", encoding="utf-8")
-p = subprocess.run(["pbi", "--json", "dax", "execute", "--file", str(q)], capture_output=True, text=True, encoding="utf-8")
+p = subprocess.run(["pbi", "--json", "dax", "execute", "--file", str(q)], capture_output=True, text=True, encoding="utf-8", env={**__import__("os").environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
 try:
     got = {int(float(r["[i]"])): r["[v]"] for r in json.loads(p.stdout)["rows"]}
 except (ValueError, KeyError, TypeError):
