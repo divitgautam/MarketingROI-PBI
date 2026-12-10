@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recipient return on the extra spend'"
+                  "Value": "'Change in recipient return (none selected = 0%)'"
                 }
               }
             },
@@ -228,7 +228,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recipient return on the extra spend filter'"
+                  "Value": "'Change in recipient return (none selected = 0%) filter'"
                 }
               }
             }

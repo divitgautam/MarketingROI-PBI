@@ -5,6 +5,7 @@ Naming: `Title <Page>` = slicer-aware page headline; `So What <Visual>` = the P0
 next action), each with a character cap and a shorter fallback; `Δ <KPI>` = card change line vs the previous period of equal length."""
 F, DC, DD = "'Fact Campaign Day'", "'Dim Campaign'", "'Dim Date'"
 TRY, X2, PCT, PP, INT = "#,##0", "0.00", "0.0%", "+0.0;-0.0;0.0", "#,##0"
+KTRY = '#,##0.0,"K"'      # thousands: Desktop shows #,##0 with the Windows locale's grouping (4,37,804 on en-IN)
 UP, DOWN, FLAT = "▲ ", "▼ ", "● "
 GOOD, BAD, NEUTRAL = "#2166AC", "#B2182B", "#5B6C86"   # RdBu ends (colourblind-safe) and the muted text grey
 CAPS = {}                                              # measure -> declared max characters (written to check_config.json)
@@ -36,7 +37,7 @@ B = "1 Base"
 for n, c, d in (("Spend", "Spend", "Media spend in TRY."), ("Revenue", "Revenue", "Revenue in TRY after returns."),
                 ("Orders", "Orders", "Orders (the source's conversions)."), ("New Customers", "New Customers", "First-time customers."),
                 ("Clicks", "Clicks", "Clicks."), ("Impressions", "Impressions", "Impressions."), ("Leads", "Leads", "Leads.")):
-    add(n, f"SUM ( {F}[{c}] )", TRY if n in ("Spend", "Revenue") else INT, B, d)
+    add(n, f"SUM ( {F}[{c}] )", KTRY if n in ("Spend", "Revenue") else INT, B, d + (" Shown in thousands (K)." if n in ("Spend", "Revenue") else ""))
 
 # ---- 2 KPIs (ratios of sums, never averages of daily ratios)
 K = "2 KPIs"
@@ -152,10 +153,12 @@ capped("So What ROAS",
        '"Paid channels differ in return per TRY; size a shift on the Budget shift page."', 150, W_,
        "P09 sentence under the ROAS bar: the ROAS gap between best and worst paid channel and the next step.")
 capped("So What Shares",
-       f"VAR ch = {PAIDCH} VAR hi = TOPN ( 1, ch, [Share Gap pp], DESC ) VAR lo = TOPN ( 1, ch, [Share Gap pp], ASC ) "
+       f"VAR ts = [Paid Spend] VAR trv = [Paid Revenue] "
+       f"VAR ch = ADDCOLUMNS ( {PAIDCH}, \"@g\", ( DIVIDE ( [Revenue], trv ) - DIVIDE ( [Spend], ts ) ) * 100 ) "
+       f"VAR hi = TOPN ( 1, ch, [@g], DESC ) VAR lo = TOPN ( 1, ch, [@g], ASC ) "
        f'RETURN IF ( COUNTROWS ( ch ) < 2, "Shares need two or more paid channels in the selection.", '
-       f'MAXX ( hi, {DC}[Channel] ) & " earns " & {fm("MAXX ( hi, [Share Gap pp] )", "+0.0;-0.0")} & " pp more revenue share than spend share; " & '
-       f'MAXX ( lo, {DC}[Channel] ) & " " & {fm("MAXX ( lo, [Share Gap pp] )", "+0.0;-0.0")} & " pp. Next: test the shift before moving budget." )',
+       f'MAXX ( hi, {DC}[Channel] ) & " earns " & {fm("MAXX ( hi, [@g] )", "+0.0;-0.0")} & " pp more revenue share than spend share; " & '
+       f'MAXX ( lo, {DC}[Channel] ) & " " & {fm("MAXX ( lo, [@g] )", "+0.0;-0.0")} & " pp. Next: test the shift before moving budget." )',
        '"Revenue share vs spend share among the selected paid channels."', 150, W_,
        "P09 sentence under the share chart: the largest positive and negative gap between revenue and spend share.")
 capped("So What Campaigns",

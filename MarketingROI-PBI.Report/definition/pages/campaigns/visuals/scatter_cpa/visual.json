@@ -494,7 +494,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bubble size = spend; on the diagonal CPA = CAC (no repeat orders credited)'"
+                  "Value": "'Bubble size = spend; CAC = CPA means no repeat orders credited (6 of 8 campaigns)'"
                 }
               }
             },

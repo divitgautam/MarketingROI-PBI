@@ -16,6 +16,6 @@
 4. Done 2026-12-10: model (9 tables, 62 measures, BPA 27/27, TE BPA 0 failing) and report (4 pages, 44 visuals) generated; preflight PASSED
 5. Next (Desktop open + `pbi connect`): Refresh; `python _build/reconcile_dax.py` (42 KPIs + defaults); `python _build/check_text_lengths.py`; PDF export round 1 → docs/review/scorecard.md
 6. Later: notebooks 03–05 (Phases 5–8); make_project_guide.py still Blinkit (Phase 9)
-**Budgets used / left:** export rounds 0/3 · API none
+**Budgets used / left:** export rounds 1/3 (round 1 = 5/10 gated) · API none
 **Next step:** Desktop open/Refresh and live checks (item 5), best in a fresh session; Divit's review of PLAN/audit/R1 still open
 **Links:** roadmap D:\Wolf\Portfolio\ROADMAP.md · gates D:\Wolf\Wolf-Agent-System\GATES.md#power-bi-project

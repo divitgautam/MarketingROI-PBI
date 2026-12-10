@@ -193,7 +193,7 @@
       "total": [
         {
           "properties": {
-            "show": {
+            "totals": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -263,7 +263,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sorted by spend; TRY'"
+                  "Value": "'Sorted by spend; spend in thousand TRY, CPA and CAC in TRY'"
                 }
               }
             },

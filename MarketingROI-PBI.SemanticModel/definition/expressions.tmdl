@@ -1,6 +1,6 @@
 /// Project folder on this machine. Change it when the project moves.
 expression ProjectFolder = "D:\Wolf\PBI\MarketingROI-PBI" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
-	lineageTag: 4ceaa8f4-a5ed-4fb0-ba66-5ac6bee8409b
+	lineageTag: 303c15d7-bc5d-40a0-b8cc-761d5e0d6add
 
 	annotation PBI_NavigationStepName = Navigation
 
@@ -8,7 +8,7 @@ expression ProjectFolder = "D:\Wolf\PBI\MarketingROI-PBI" meta [IsParameterQuery
 
 /// Folder with the clean CSV files, relative to ProjectFolder.
 expression SourceFolder = "data\clean" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
-	lineageTag: 3c89c5c0-3496-41ef-ac80-69f76d4bc6f3
+	lineageTag: 8e36ea1e-0939-4c22-b47b-11e0c02766af
 
 	annotation PBI_NavigationStepName = Navigation
 

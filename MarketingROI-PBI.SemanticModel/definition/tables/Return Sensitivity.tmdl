@@ -1,12 +1,12 @@
 /// What-if parameter: change to the recipient's return on the extra spend, -30% to +30% in 5-point steps (0 = constant returns).
 table 'Return Sensitivity'
-	lineageTag: 49eb47bd-0d7c-4a26-b632-5e8c454f22ab
+	lineageTag: e7013282-be88-4fac-9e92-a33682196f2b
 
 	/// Change to the recipient's ROAS on the shifted spend.
 	column 'Return Sensitivity'
 		dataType: decimal
 		formatString: +0%;-0%;0%
-		lineageTag: 985493e6-b72d-4f45-84cc-5e208f754082
+		lineageTag: b5f92b63-32c1-4d02-b03f-0d83b68743a7
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Return Sensitivity]

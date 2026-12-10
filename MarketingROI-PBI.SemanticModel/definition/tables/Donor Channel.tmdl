@@ -1,12 +1,12 @@
 /// Paid channel that gives up budget in the illustrative shift (disconnected: a slicer, not a filter).
 table 'Donor Channel'
-	lineageTag: c08d8935-1a5e-4b9e-8eac-9cbba7420a9a
+	lineageTag: 3b702939-23fd-46f2-aa47-71429386fd06
 
 	/// Paid channel that gives up budget.
 	column Donor
 		dataType: string
 		sortByColumn: 'Donor Sort'
-		lineageTag: 53bbbbd4-b250-48e8-93ff-963de0b7a3b3
+		lineageTag: d86dd240-c550-4930-b104-a4b2442f4f14
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Donor]
@@ -16,7 +16,7 @@ table 'Donor Channel'
 		dataType: int64
 		formatString: 0
 		isHidden
-		lineageTag: ce678899-649d-4d8f-98db-8737966a421b
+		lineageTag: be6ade74-c5d5-468e-abbf-73bd17006bdf
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Donor Sort]

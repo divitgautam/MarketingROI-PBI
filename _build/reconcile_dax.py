@@ -42,7 +42,9 @@ CHECKS += [("H2 change line", half("H2", "[Δ Paid ROAS]"), f"▲ {chg:.1%} vs J
 g, t = REF["Google_roas"], REF["TikTok_roas"]
 CHECKS += [("Shift: revenue forgone", "[Revenue Forgone]", 50000 * t, 1e-6), ("Shift: revenue gained", "[Revenue Gained]", 50000 * g, 1e-6),
            ("Shift: net change", "[Net Revenue Change]", 50000 * (g - t), 1e-6), ("Shift: break-even", "[Break-even Sensitivity]", t / g - 1, 1e-6),
-           ("Campaigns headline", "[Title Campaigns]", "Meta: cheapest paid orders (142 TRY), dearest new customers (269 TRY)", None)]
+           ("Campaigns headline", "[Title Campaigns]", "Meta: cheapest paid orders (142 TRY), dearest new customers (269 TRY)", None),
+           ("Shares sentence", "[So What Shares]", f"Google earns {REF['Google_share_gap_pp']:+.1f} pp more revenue share than spend share; "
+            f"TikTok {REF['TikTok_share_gap_pp']:+.1f} pp. Next: test the shift before moving budget.", None)]
 
 rows = ",\n  ".join((f'ROW ( "i", {i}, "v", FORMAT ( {e}, "0.000000000" ) & "" )' if tol is not None else f'ROW ( "i", {i}, "v", {e} & "" )')
                     for i, (_, e, _, tol) in enumerate(CHECKS))

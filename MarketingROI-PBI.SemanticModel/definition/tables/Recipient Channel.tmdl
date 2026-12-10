@@ -1,12 +1,12 @@
 /// Paid channel that receives budget in the illustrative shift (disconnected).
 table 'Recipient Channel'
-	lineageTag: 4c76888f-8daa-474b-9068-9684be2c1cac
+	lineageTag: e4ee3501-c9bc-46bd-8940-ba778915db31
 
 	/// Paid channel that receives budget.
 	column Recipient
 		dataType: string
 		sortByColumn: 'Recipient Sort'
-		lineageTag: 90c7d37a-e62c-48f1-b73a-dc7cfcdf174a
+		lineageTag: e7e5f03f-0a94-441d-8452-04eeb82910d6
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Recipient]
@@ -16,7 +16,7 @@ table 'Recipient Channel'
 		dataType: int64
 		formatString: 0
 		isHidden
-		lineageTag: 3dcf4939-d065-45cd-934d-53c75075685b
+		lineageTag: 929b7b1e-3981-4710-9257-5813b8c86086
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Recipient Sort]

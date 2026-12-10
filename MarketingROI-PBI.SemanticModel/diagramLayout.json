@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.38305001469337,
+            "y": 25
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "373c5431-2ad4-439c-b240-4b768a4a25a1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.38305001469348,
+            "y": -18.414904369722407
+          },
+          "nodeIndex": "Dim Campaign",
+          "nodeLineageTag": "a3c716b4-4b18-44c0-b2bd-460365521686",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -24.429793590122671
+          },
+          "nodeIndex": "Dim Date",
+          "nodeLineageTag": "e9f93392-7a22-41b6-9d2a-5ca21e40ec1a",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3830500146933,
+            "y": 111
+          },
+          "nodeIndex": "Donor Channel",
+          "nodeLineageTag": "c08d8935-1a5e-4b9e-8eac-9cbba7420a9a",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20156119318506,
+            "y": -21.570206409877329
+          },
+          "nodeIndex": "Fact Campaign Day",
+          "nodeLineageTag": "65b8737d-ad8d-4f56-a7a8-46bbc0a8d478",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.3830500146933,
+            "y": 111
+          },
+          "nodeIndex": "Recipient Channel",
+          "nodeLineageTag": "4c76888f-8daa-474b-9068-9684be2c1cac",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704.3830500146933,
+            "y": 75
+          },
+          "nodeIndex": "Refresh Info",
+          "nodeLineageTag": "4592463b-ba9e-4655-8397-69f380bcc8b0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988.3830500146933,
+            "y": 75
+          },
+          "nodeIndex": "Return Sensitivity",
+          "nodeLineageTag": "49eb47bd-0d7c-4a26-b632-5e8c454f22ab",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272.3830500146933,
+            "y": 75
+          },
+          "nodeIndex": "Shift Amount",
+          "nodeLineageTag": "0df7fd5e-61d5-4e81-a9a3-99431e86008c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

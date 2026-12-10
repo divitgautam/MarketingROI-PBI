@@ -38,7 +38,7 @@ errors += [f"no description: {n}" for n in desc_missing]
 tables = {t for t, _ in columns} | {"Date"}
 for n, e in measures.items():
     for ref in re.findall(r"(?<![\w'\]])\[([^\]]+)\]", e):
-        if ref not in measures:
+        if ref not in measures and not ref.startswith("@"):   # [@x] = ADDCOLUMNS alias
             errors.append(f"{n}: unresolved [{ref}]")
     for t, c in [(a or b, d) for a, b, d in re.findall(r"(?:'([^']+)'|\b([A-Za-z_]\w*))\[([^\]]+)\]", e)]:
         if t in tables and (t, c) not in columns:

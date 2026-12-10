@@ -54,13 +54,20 @@ def so_what(pg, name, measure, x, y, w, h=26):
            container={**NO_CHROME, "padding": [{"properties": {"top": L(0), "bottom": L(0), "left": L(4), "right": L(4)}}]})
 
 
-def ctrl(pg, name, field, label, x, y, w, h=56, mode="Dropdown", single=False, default=None):
+def pick(t, c, literal):
+    """Default selection for a list slicer: general.filter with t[c] IN (literal), e.g. "'TikTok'" or "50000L"."""
+    return {"Version": 2, "From": [{"Name": "s", "Entity": t, "Type": 0}],
+            "Where": [{"Condition": {"In": {"Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "s"}}, "Property": c}}],
+                                            "Values": [[{"Literal": {"Value": literal}}]]}}}]}
+
+
+def ctrl(pg, name, field, label, x, y, w, h=56, mode="Dropdown", single=False, default=None, selected=None):
     """Slicer in the header band (y = 8) or in a controls row; default = date_start_default(...) for a Between date slicer."""
     obj = {"data": [{"properties": {"mode": L(mode), **({"startDate": default[1]} if default else {})}}],
            "header": [{"properties": {"show": L(True), "text": L(label), "fontColor": C(MUTED), "textSize": L(9)}}],
            "items": [{"properties": {"fontColor": C(INK), "textSize": L(10)}}]}
-    if default:
-        obj["general"] = [{"properties": {"filter": {"filter": default[0]}}}]
+    if default or selected:
+        obj["general"] = [{"properties": {"filter": {"filter": default[0] if default else selected}}}]
     if single:
         obj["selection"] = [{"properties": {"singleSelect": L(True)}}]
     pg.add(name, "slicer", x, y, w, h, roles={"Values": [field]}, alt=f"{label} filter", objects=obj,
@@ -141,7 +148,7 @@ ctrl(p, "slc_date", DATE, "Date range", x0, 8, dw, mode="Between")
 sw = 600
 p.add("scatter_cpa", "scatterChart", M, TOP, sw, BOTTOM - SW_H - 4 - TOP,
       roles={"Category": [CAMP], "Series": [CHAN], "X": [(mea("CPA"), "CPA, TRY")], "Y": [(mea("CAC"), "CAC, TRY")], "Size": [(mea("Spend"), "Spend, TRY")]},
-      title="CPA vs CAC by paid campaign, TRY", subtitle="Bubble size = spend; on the diagonal CPA = CAC (no repeat orders credited)",
+      title="CPA vs CAC by paid campaign, TRY", subtitle="Bubble size = spend; CAC = CPA means no repeat orders credited (6 of 8 campaigns)",
       alt="Scatter chart of cost per order against cost per new customer for the eight paid campaigns, sized by spend and coloured by channel",
       objects={**LEGEND_TOP, "dataPoint": CHANNEL_COLORS,
                "categoryAxis": [{"properties": {"showAxisTitle": L(True), "titleText": L("CPA (TRY per order)"), "fontSize": L(9), "start": L(0)}}],
@@ -153,10 +160,10 @@ tx = M + sw + G
 p.add("tbl_campaigns", "tableEx", tx, TOP, W - M - tx, BOTTOM - TOP,
       roles={"Values": [(CAMP, "Campaign"), (CHAN, "Channel"), (mea("Spend"), "Spend"), (mea("ROAS"), "ROAS"), (mea("CPA"), "CPA"), (mea("CAC"), "CAC"),
                         (mea("Repeat Credit"), "Orders per new customer")]},
-      title="Campaigns with spend (Organic has none)", subtitle="Sorted by spend; TRY",
+      title="Campaigns with spend (Organic has none)", subtitle="Sorted by spend; spend in thousand TRY, CPA and CAC in TRY",
       alt="Table of the eleven campaigns with spend: channel, spend, ROAS, CPA, CAC and orders per new customer",
       objects={"values": [{"properties": {"fontSize": L(10)}}], "columnHeaders": [{"properties": {"fontSize": L(10), "wordWrap": L(True)}}],
-               "grid": [{"properties": {"rowPadding": L(5)}}], "total": [{"properties": {"show": L(False)}}]},
+               "grid": [{"properties": {"rowPadding": L(5)}}], "total": [{"properties": {"totals": L(False)}}]},
       sort=[(mea("Spend"), "Descending")], filters=[NO_ORGANIC])
 hint(p, "tbl_campaigns", 11)
 p.no_filter()
@@ -170,11 +177,12 @@ p = Page("budget_shift", "4 Budget shift")
 p.header("Budget shift", "Illustrative: returns are constant in this simulated data, so this sizes a test, not a forecast",
          title_measure=mea("Title Budget Shift"))
 cw = (W - 2 * M - 3 * G) // 4
-for i, (nm, fld, lab) in enumerate((("slc_donor", col("Donor Channel", "Donor"), "Move budget from (donor)"),
-                                    ("slc_recipient", col("Recipient Channel", "Recipient"), "Move budget to (recipient)"),
-                                    ("slc_amount", col("Shift Amount", "Shift Amount"), "Amount moved, TRY"),
-                                    ("slc_sens", col("Return Sensitivity", "Return Sensitivity"), "Recipient return on the extra spend"))):
-    ctrl(p, nm, fld, lab, M + i * (cw + G), TOP, cw, single=True)
+for i, (nm, fld, lab, sel) in enumerate((
+        ("slc_donor", col("Donor Channel", "Donor"), "Move budget from (donor)", pick("Donor Channel", "Donor", "'TikTok'")),
+        ("slc_recipient", col("Recipient Channel", "Recipient"), "Move budget to (recipient)", pick("Recipient Channel", "Recipient", "'Google'")),
+        ("slc_amount", col("Shift Amount", "Shift Amount"), "Amount moved, TRY", pick("Shift Amount", "Shift Amount", "50000L")),
+        ("slc_sens", col("Return Sensitivity", "Return Sensitivity"), "Change in recipient return (none selected = 0%)", None))):
+    ctrl(p, nm, fld, lab, M + i * (cw + G), TOP, cw, single=True, selected=sel)
 cy = TOP + 56 + G
 p.cards([("card_forgone", mea("Card Revenue Forgone"), "Revenue forgone by the donor"),
          ("card_gained", mea("Card Revenue Gained"), "Revenue gained by the recipient"),
