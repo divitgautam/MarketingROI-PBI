@@ -1,6 +1,6 @@
 # STATE (overwrite, ≤ 30 lines; read before HANDOFF.md). Updated 2026-12-10 (Phase 4 build) by Claude.
 
-**Project / current item:** MarketingROI-PBI (portfolio P02 + P09). Phase 4 done: dashboard 9.75/10 (round 3), 51/51 live checks; Phase 9 done locally (README, LinkedIn draft, guide PDF, retro in toolkit LESSONS); waiting on Divit: make repo public, post
+**Project / current item:** MarketingROI-PBI (portfolio P02 + P09). Phase 4 done: dashboard 9.75/10 (round 3), 51/51 live checks; Phase 9 done locally (README, LinkedIn draft, guide PDF, retro in toolkit LESSONS); repo public 2026-12-11; LinkedIn post pending (Divit posts)
 **Writer:** none (idle)
 **Score / gates:** EGM done (docs/review/egm_PLAN.md: every Blocker/Major fixed or declined with a reason); audit must-hold checks pass; R1 passes (360 totals equal at 2 dp, 42 KPIs agree)
 **Toolkit:** powerbi-modelling-mcp v1.5.0 (pbir_kit KIT_VERSION 1.5.0); venv .venv Python 3.13, pandas 3.1.2
