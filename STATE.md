@@ -4,11 +4,11 @@
 **Writer:** none (idle)
 **Score / gates:** none yet. EGM on docs/PLAN.md: Divit runs `/egm:egm-review docs/PLAN.md` (Claude cannot start it); findings -> docs/review/egm_PLAN.md.
 **Toolkit:** powerbi-modelling-mcp (version stamped at build)
-**Approved by Divit:** roadmap order pending (D:\Wolf\Portfolio\ROADMAP.md)
+**Approved by Divit:** dataset #1 elfakb campaigns_daily.csv (2026-12-10); roadmap order pending (D:\Wolf\Portfolio\ROADMAP.md)
 **Open (owner: task, prompt file):**
-1. Divit: pick a dataset (ChatGPT recommends #1 elfakb campaigns_daily.csv), download into data/raw/
+1. Download elfakb campaigns_daily.csv (385,143 bytes, pinned commit ad40547) into data/raw/ (Divit or Claude with his OK)
 2. Divit: run /egm:egm-review on docs/PLAN.md
 3. Claude: resolve EGM findings, then Phase 0 (PLAN.md section 1) and the audit
 **Budgets used / left:** rounds 0/3 · API none
-**Next step:** dataset pick + EGM run (both Divit)
+**Next step:** data download + EGM run
 **Links:** roadmap D:\Wolf\Portfolio\ROADMAP.md · gates D:\Wolf\Wolf-Agent-System\GATES.md#power-bi-project

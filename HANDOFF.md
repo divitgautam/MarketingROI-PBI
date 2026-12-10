@@ -8,3 +8,4 @@
 - docs/brief.md (SHA-256 2e21e072...) and docs/dataset_shortlist.md (c1dc1548...) copied from ChatGPT; both hashes match.
 - ChatGPT recommends elfakb campaigns_daily.csv (synthetic, MIT, 4,745 campaign-days, 2025); waits for Divit.
 - Prompt archived: prompts/done/2026-12-10_chatgpt_brief.md. Claude wrote docs/PLAN.md; EGM next.
+- 2026-12-10 07:53 UTC Divit picked dataset #1 (elfakb campaigns_daily.csv, MIT, pinned commit ad40547). Next: download to data/raw/, EGM on PLAN.md.
