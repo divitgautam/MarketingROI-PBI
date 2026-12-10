@@ -1,5 +1,26 @@
 # Scorecard: MarketingROI-PBI · 2026-12-10 · reviewer: Claude (expert rubric v1)
 
+## Round 2 (docs/review/round2.pdf): 9.0 / 10
+
+Evidence: round2.pdf (4 pages, all full-size 996 × 576 pt), `reconcile_dax.py` 51/51 (incl. the shares sentence), text lengths all within caps, preflight PASSED.
+
+| # | Criterion | Score | Evidence | Fix to reach 1.0 |
+|---|---|---|---|---|
+| 1 | Purpose and message | 1 | Headlines state the finding on all four pages | — |
+| 2 | Data trust and accuracy | 1 | 51/51 live checks; share sentence now +7.9 / −6.9 pp | — |
+| 3 | KPI design | 1 | Paid cards with prior-period lines | — |
+| 4 | Chart choice and honesty | 0.75 | Sensitivity subtitle says the line crosses 0, but break-even (−50%) is outside the ±30% range | Subtitle points to the break-even card |
+| 5 | Layout and hierarchy | 1 | Page 4 full-size; consistent grid | — |
+| 6 | Colour and accessibility | 1 | Unchanged | — |
+| 7 | Declutter, text, formatting | 0.5 | Table spend reads "4,37,803.9,K": the K format string does not scale under the en-IN locale | `Spend K` measure (÷ 1,000, format 0.0) |
+| 8 | Interaction, navigation, devices | 0.75 | Donor, recipient and amount default correctly; sensitivity still "All" | Integer percent column with a 0 default |
+| 9 | Insight and action | 1 | Unchanged | — |
+| 10 | Model and engineering | 1 | Unchanged | — |
+| | Gates applied | none | | |
+| | **Total** | **9.0 / 10** | | |
+
+Fixed for round 3 (2026-12-10): `Spend K` in the table; Return Sensitivity is an integer `Return Change %` column defaulting to 0; the subtitle no longer promises a crossing.
+
 ## Round 1 (docs/review/round1.pdf): 5.0 / 10 (gated)
 
 Evidence: round1.pdf (4 pages), `_build/reconcile_dax.py` 50/50, `_build/check_text_lengths.py` all within caps, preflight PASSED, BPA 27/27.

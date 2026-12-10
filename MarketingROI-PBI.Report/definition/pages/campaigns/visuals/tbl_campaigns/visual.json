@@ -54,12 +54,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Spend"
+                  "Property": "Spend K"
                 }
               },
-              "queryRef": "_Measures.Spend",
-              "nativeQueryRef": "Spend",
-              "displayName": "Spend"
+              "queryRef": "_Measures.Spend K",
+              "nativeQueryRef": "Spend K",
+              "displayName": "Spend, K"
             },
             {
               "field": {
@@ -134,7 +134,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Spend"
+                "Property": "Spend K"
               }
             },
             "direction": "Descending"
@@ -263,7 +263,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sorted by spend; spend in thousand TRY, CPA and CAC in TRY'"
+                  "Value": "'Sorted by spend; spend in thousand TRY, CPA and CAC in TRY per order / new customer'"
                 }
               }
             },

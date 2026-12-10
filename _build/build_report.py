@@ -158,13 +158,13 @@ p.add("scatter_cpa", "scatterChart", M, TOP, sw, BOTTOM - SW_H - 4 - TOP,
 so_what(p, "sw_campaigns", "So What Campaigns", M, BOTTOM - SW_H, sw)
 tx = M + sw + G
 p.add("tbl_campaigns", "tableEx", tx, TOP, W - M - tx, BOTTOM - TOP,
-      roles={"Values": [(CAMP, "Campaign"), (CHAN, "Channel"), (mea("Spend"), "Spend"), (mea("ROAS"), "ROAS"), (mea("CPA"), "CPA"), (mea("CAC"), "CAC"),
+      roles={"Values": [(CAMP, "Campaign"), (CHAN, "Channel"), (mea("Spend K"), "Spend, K"), (mea("ROAS"), "ROAS"), (mea("CPA"), "CPA"), (mea("CAC"), "CAC"),
                         (mea("Repeat Credit"), "Orders per new customer")]},
-      title="Campaigns with spend (Organic has none)", subtitle="Sorted by spend; spend in thousand TRY, CPA and CAC in TRY",
+      title="Campaigns with spend (Organic has none)", subtitle="Sorted by spend; spend in thousand TRY, CPA and CAC in TRY per order / new customer",
       alt="Table of the eleven campaigns with spend: channel, spend, ROAS, CPA, CAC and orders per new customer",
       objects={"values": [{"properties": {"fontSize": L(10)}}], "columnHeaders": [{"properties": {"fontSize": L(10), "wordWrap": L(True)}}],
                "grid": [{"properties": {"rowPadding": L(5)}}], "total": [{"properties": {"totals": L(False)}}]},
-      sort=[(mea("Spend"), "Descending")], filters=[NO_ORGANIC])
+      sort=[(mea("Spend K"), "Descending")], filters=[NO_ORGANIC])
 hint(p, "tbl_campaigns", 11)
 p.no_filter()
 p.footer(FOOTER)
@@ -181,7 +181,7 @@ for i, (nm, fld, lab, sel) in enumerate((
         ("slc_donor", col("Donor Channel", "Donor"), "Move budget from (donor)", pick("Donor Channel", "Donor", "'TikTok'")),
         ("slc_recipient", col("Recipient Channel", "Recipient"), "Move budget to (recipient)", pick("Recipient Channel", "Recipient", "'Google'")),
         ("slc_amount", col("Shift Amount", "Shift Amount"), "Amount moved, TRY", pick("Shift Amount", "Shift Amount", "50000L")),
-        ("slc_sens", col("Return Sensitivity", "Return Sensitivity"), "Change in recipient return (none selected = 0%)", None))):
+        ("slc_sens", col("Return Sensitivity", "Return Change %"), "Change in recipient return", pick("Return Sensitivity", "Return Change %", "0L")))):
     ctrl(p, nm, fld, lab, M + i * (cw + G), TOP, cw, single=True, selected=sel)
 cy = TOP + 56 + G
 p.cards([("card_forgone", mea("Card Revenue Forgone"), "Revenue forgone by the donor"),
@@ -190,16 +190,16 @@ p.cards([("card_forgone", mea("Card Revenue Forgone"), "Revenue forgone by the d
          ("card_break", mea("Card Break-even"), "Break-even change in recipient return")], y=cy)
 ly = cy + 88 + G
 p.add("line_sens", "lineChart", M, ly, W - 2 * M, BOTTOM - SW_H - 4 - ly,
-      roles={"Category": [col("Return Sensitivity", "Return Sensitivity")], "Y": [(mea("Net Revenue Change"), "Net revenue change"), (mea("Zero Line"), "Break-even")]},
+      roles={"Category": [col("Return Sensitivity", "Return Change %")], "Y": [(mea("Net Revenue Change"), "Net revenue change"), (mea("Zero Line"), "Break-even")]},
       title="Net revenue change if the recipient's return on the extra spend changes, TRY",
-      subtitle="0% = constant returns (the data's own behaviour); the line crosses 0 where the recipient's return equals the donor's ROAS",
+      subtitle="0% = constant returns (the data's own behaviour); net revenue stays above the dashed 0 line until the break-even change on the card",
       alt="Line chart of net revenue change of the shift against a change of -30% to +30% in the recipient's return, with a zero line",
       objects={**NO_AXIS_TITLES, **LEGEND_TOP,
                "categoryAxis": [{"properties": {"showAxisTitle": L(False), "fontSize": L(10), "axisType": L("Scalar")}}],
                "dataPoint": [series_color_by_measure(mea("Net Revenue Change"), th.BRAND), series_color_by_measure(mea("Zero Line"), th.GREY)],
                "lineStyles": [{"properties": {"strokeWidth": L(3), "showMarker": L(True)}, "selector": {"metadata": "_Measures.Net Revenue Change"}},
                               {"properties": {"strokeWidth": L(1), "showMarker": L(False), "lineStyle": L("dashed")}, "selector": {"metadata": "_Measures.Zero Line"}}]},
-      sort=[(col("Return Sensitivity", "Return Sensitivity"), "Ascending")])
+      sort=[(col("Return Sensitivity", "Return Change %"), "Ascending")])
 so_what(p, "sw_shift", "So What Shift", M, BOTTOM - SW_H, W - 2 * M)
 p.no_filter(slicer_off={"slc_sens": ["line_sens"]})     # the chart shows the whole sensitivity band; the slicer drives the cards
 p.footer(FOOTER)

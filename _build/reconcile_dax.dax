@@ -48,5 +48,6 @@ EVALUATE UNION (
   ROW ( "i", 46, "v", FORMAT ( [Revenue Gained], "0.000000000" ) & "" ),
   ROW ( "i", 47, "v", FORMAT ( [Net Revenue Change], "0.000000000" ) & "" ),
   ROW ( "i", 48, "v", FORMAT ( [Break-even Sensitivity], "0.000000000" ) & "" ),
-  ROW ( "i", 49, "v", [Title Campaigns] & "" )
+  ROW ( "i", 49, "v", [Title Campaigns] & "" ),
+  ROW ( "i", 50, "v", [So What Shares] & "" )
 )

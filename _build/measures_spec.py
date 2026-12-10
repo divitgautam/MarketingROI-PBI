@@ -5,7 +5,6 @@ Naming: `Title <Page>` = slicer-aware page headline; `So What <Visual>` = the P0
 next action), each with a character cap and a shorter fallback; `Δ <KPI>` = card change line vs the previous period of equal length."""
 F, DC, DD = "'Fact Campaign Day'", "'Dim Campaign'", "'Dim Date'"
 TRY, X2, PCT, PP, INT = "#,##0", "0.00", "0.0%", "+0.0;-0.0;0.0", "#,##0"
-KTRY = '#,##0.0,"K"'      # thousands: Desktop shows #,##0 with the Windows locale's grouping (4,37,804 on en-IN)
 UP, DOWN, FLAT = "▲ ", "▼ ", "● "
 GOOD, BAD, NEUTRAL = "#2166AC", "#B2182B", "#5B6C86"   # RdBu ends (colourblind-safe) and the muted text grey
 CAPS = {}                                              # measure -> declared max characters (written to check_config.json)
@@ -37,7 +36,8 @@ B = "1 Base"
 for n, c, d in (("Spend", "Spend", "Media spend in TRY."), ("Revenue", "Revenue", "Revenue in TRY after returns."),
                 ("Orders", "Orders", "Orders (the source's conversions)."), ("New Customers", "New Customers", "First-time customers."),
                 ("Clicks", "Clicks", "Clicks."), ("Impressions", "Impressions", "Impressions."), ("Leads", "Leads", "Leads.")):
-    add(n, f"SUM ( {F}[{c}] )", KTRY if n in ("Spend", "Revenue") else INT, B, d + (" Shown in thousands (K)." if n in ("Spend", "Revenue") else ""))
+    add(n, f"SUM ( {F}[{c}] )", INT, B, d)
+add("Spend K", "DIVIDE ( [Spend], 1000 )", "0.0", B, "Spend in thousand TRY for tables (a K format string does not scale under every Windows locale).")
 
 # ---- 2 KPIs (ratios of sums, never averages of daily ratios)
 K = "2 KPIs"
@@ -93,7 +93,7 @@ S = "6 Budget Shift"
 add("Selected Donor", "SELECTEDVALUE ( 'Donor Channel'[Donor], \"TikTok\" )", None, S, "Donor channel picked on the Budget shift page (default TikTok).")
 add("Selected Recipient", "SELECTEDVALUE ( 'Recipient Channel'[Recipient], \"Google\" )", None, S, "Recipient channel picked on the Budget shift page (default Google).")
 add("Shift Value", "SELECTEDVALUE ( 'Shift Amount'[Shift Amount], 50000 )", TRY, S, "TRY moved from donor to recipient (what-if, default 50,000).")
-add("Sensitivity Value", "SELECTEDVALUE ( 'Return Sensitivity'[Return Sensitivity], 0 )", "+0%;-0%;0%", S,
+add("Sensitivity Value", "DIVIDE ( SELECTEDVALUE ( 'Return Sensitivity'[Return Change %], 0 ), 100 )", "+0%;-0%;0%", S,
     "Change to the recipient's ROAS on the shifted spend (what-if, default 0 = constant returns).")
 for who in ("Donor", "Recipient"):
     add(f"{who} ROAS", f"VAR c = [Selected {who}] RETURN CALCULATE ( [ROAS], REMOVEFILTERS ( {DC} ), {DC}[Channel] = c )", X2, S,

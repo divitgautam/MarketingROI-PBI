@@ -1,18 +1,18 @@
 /// What-if parameter: change to the recipient's return on the extra spend, -30% to +30% in 5-point steps (0 = constant returns).
 table 'Return Sensitivity'
-	lineageTag: e7013282-be88-4fac-9e92-a33682196f2b
+	lineageTag: db0fc03e-664a-4731-83af-20fc7a830851
 
-	/// Change to the recipient's ROAS on the shifted spend.
-	column 'Return Sensitivity'
-		dataType: decimal
-		formatString: +0%;-0%;0%
-		lineageTag: b5f92b63-32c1-4d02-b03f-0d83b68743a7
+	/// Change to the recipient's ROAS on the shifted spend, in percent.
+	column 'Return Change %'
+		dataType: int64
+		formatString: +0"%";-0"%";0"%"
+		lineageTag: 8b90ee23-3894-4ed7-8545-1e8f51550a3a
 		summarizeBy: none
 		isNameInferred
-		sourceColumn: [Return Sensitivity]
+		sourceColumn: [Return Change %]
 
 	partition 'Return Sensitivity' = calculated
 		mode: import
-		source = SELECTCOLUMNS ( GENERATESERIES ( -30, 30, 5 ), "Return Sensitivity", [Value] / 100 )
+		source = SELECTCOLUMNS ( GENERATESERIES ( -30, 30, 5 ), "Return Change %", [Value] )
 
 	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}

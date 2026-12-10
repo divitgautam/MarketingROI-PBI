@@ -46,6 +46,6 @@ DISCONNECTED = [
      'SELECTCOLUMNS ( GENERATESERIES ( 0, 200000, 10000 ), "Shift Amount", [Value] )',
      [("Shift Amount", "int64", "#,##0", None, "TRY moved from donor to recipient.")]),
     ("Return Sensitivity", "What-if parameter: change to the recipient's return on the extra spend, -30% to +30% in 5-point steps (0 = constant returns).",
-     'SELECTCOLUMNS ( GENERATESERIES ( -30, 30, 5 ), "Return Sensitivity", [Value] / 100 )',
-     [("Return Sensitivity", "decimal", "+0%;-0%;0%", None, "Change to the recipient's ROAS on the shifted spend.")]),
+     'SELECTCOLUMNS ( GENERATESERIES ( -30, 30, 5 ), "Return Change %", [Value] )',
+     [("Return Change %", "int64", '+0"%";-0"%";0"%"', None, "Change to the recipient's ROAS on the shifted spend, in percent.")]),
 ]

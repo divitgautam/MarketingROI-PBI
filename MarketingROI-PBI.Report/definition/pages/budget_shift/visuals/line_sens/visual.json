@@ -24,11 +24,11 @@
                       "Entity": "Return Sensitivity"
                     }
                   },
-                  "Property": "Return Sensitivity"
+                  "Property": "Return Change %"
                 }
               },
-              "queryRef": "Return Sensitivity.Return Sensitivity",
-              "nativeQueryRef": "Return Sensitivity",
+              "queryRef": "Return Sensitivity.Return Change %",
+              "nativeQueryRef": "Return Change %",
               "active": true
             }
           ]
@@ -78,7 +78,7 @@
                     "Entity": "Return Sensitivity"
                   }
                 },
-                "Property": "Return Sensitivity"
+                "Property": "Return Change %"
               }
             },
             "direction": "Ascending"
@@ -318,7 +318,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'0% = constant returns (the data''s own behaviour); the line crosses 0 where the recipient''s return equals the donor''s ROAS'"
+                  "Value": "'0% = constant returns (the data''s own behaviour); net revenue stays above the dashed 0 line until the break-even change on the card'"
                 }
               }
             },

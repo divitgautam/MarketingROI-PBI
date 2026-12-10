@@ -1,356 +1,362 @@
 /// Central home for report measures (no data).
 table _Measures
-	lineageTag: d95abbfc-f9a3-4f14-9710-89fae276b61e
+	lineageTag: 7b1b381f-a134-4432-9a8d-8597a8d4d979
 
-	/// Media spend in TRY. Shown in thousands (K).
+	/// Media spend in TRY.
 	measure Spend = SUM ( 'Fact Campaign Day'[Spend] )
-		formatString: #,##0.0,"K"
+		formatString: #,##0
 		displayFolder: 1 Base
-		lineageTag: 97430c89-95d8-4b9d-b585-0b3bd419c912
+		lineageTag: dc6283aa-0430-4318-baf0-f6621d0af7f2
 
-	/// Revenue in TRY after returns. Shown in thousands (K).
+	/// Revenue in TRY after returns.
 	measure Revenue = SUM ( 'Fact Campaign Day'[Revenue] )
-		formatString: #,##0.0,"K"
+		formatString: #,##0
 		displayFolder: 1 Base
-		lineageTag: f32c9c02-1c53-4b2b-bd30-1907ce05f010
+		lineageTag: 043d11be-4608-42c2-bc89-d836ad5bd5f2
 
 	/// Orders (the source's conversions).
 	measure Orders = SUM ( 'Fact Campaign Day'[Orders] )
 		formatString: #,##0
 		displayFolder: 1 Base
-		lineageTag: 011517df-a337-447d-8d19-c002395d007a
+		lineageTag: bdaa8352-85e1-41bf-a28f-be142749285c
 
 	/// First-time customers.
 	measure 'New Customers' = SUM ( 'Fact Campaign Day'[New Customers] )
 		formatString: #,##0
 		displayFolder: 1 Base
-		lineageTag: 60b9bb06-5572-47b9-a809-f3f49dd8b470
+		lineageTag: b13b8d59-e17d-4d7e-94c4-55753e7fe24e
 
 	/// Clicks.
 	measure Clicks = SUM ( 'Fact Campaign Day'[Clicks] )
 		formatString: #,##0
 		displayFolder: 1 Base
-		lineageTag: ee7150c6-d4a3-45ed-a55f-47a43764a690
+		lineageTag: 56a3abc8-80c0-4bb7-8227-594947990d4d
 
 	/// Impressions.
 	measure Impressions = SUM ( 'Fact Campaign Day'[Impressions] )
 		formatString: #,##0
 		displayFolder: 1 Base
-		lineageTag: fbb3f1c1-8c2b-462e-bd1e-e4c973e9cbc4
+		lineageTag: c2357053-125a-4b78-b3fa-a321da9d292f
 
 	/// Leads.
 	measure Leads = SUM ( 'Fact Campaign Day'[Leads] )
 		formatString: #,##0
 		displayFolder: 1 Base
-		lineageTag: bdaaa5ee-85e1-4de5-b199-1d80190c83bc
+		lineageTag: e0d2962c-ed02-4250-9f0e-2ca2953ade05
+
+	/// Spend in thousand TRY for tables (a K format string does not scale under every Windows locale).
+	measure 'Spend K' = DIVIDE ( [Spend], 1000 )
+		formatString: 0.0
+		displayFolder: 1 Base
+		lineageTag: de02c916-8a20-4ed8-9cf3-63eac49b8f86
 
 	/// Return on ad spend = Revenue / Spend. Blank for Organic (no spend). Revenue, not profit.
 	measure ROAS = DIVIDE ( [Revenue], [Spend] )
 		formatString: 0.00
 		displayFolder: 2 KPIs
-		lineageTag: a44e6ff8-9318-475c-9526-0a8a5e2d3544
+		lineageTag: 11790704-8f3f-41d8-8cbc-54d191b2db73
 
 	/// Cost per order = Spend / Orders, TRY.
 	measure CPA = DIVIDE ( [Spend], [Orders] )
 		formatString: #,##0.00
 		displayFolder: 2 KPIs
-		lineageTag: f716628b-07a8-4f79-a028-f7ba882c68c4
+		lineageTag: a9dd8631-4332-4b4d-b4f0-209c2f79d8ff
 
 	/// Cost per new customer = Spend / New Customers, TRY. Equals CPA where the source sets new customers = orders.
 	measure CAC = DIVIDE ( [Spend], [New Customers] )
 		formatString: #,##0.00
 		displayFolder: 2 KPIs
-		lineageTag: 1f396029-98b8-4e9a-9d48-f82c05c83970
+		lineageTag: a3f2da47-a861-454c-ab38-4c549460a36d
 
 	/// Orders / Clicks. Clicks are generated from orders, so this is a generator setting.
 	measure 'Conversion Rate' = DIVIDE ( [Orders], [Clicks] )
 		formatString: 0.00%
 		displayFolder: 2 KPIs
-		lineageTag: 3add9723-3f6e-4035-9f2a-f72fe2154e59
+		lineageTag: 9e104992-1f23-4467-9186-46fd7ca55b80
 
 	/// Click-through rate = Clicks / Impressions.
 	measure CTR = DIVIDE ( [Clicks], [Impressions] )
 		formatString: 0.00%
 		displayFolder: 2 KPIs
-		lineageTag: 582440f1-6243-4705-9cf0-bba84b446a77
+		lineageTag: 0cab95da-165d-40de-818b-d8c7e2109679
 
 	/// Orders / New Customers = CAC / CPA; exactly 1 for 7 of 13 campaigns by construction.
 	measure 'Orders per New Customer' = DIVIDE ( [Orders], [New Customers] )
 		formatString: 0.00
 		displayFolder: 2 KPIs
-		lineageTag: b38e2b35-e78c-4347-bbf8-d10b9abfbda1
+		lineageTag: cd33ae6f-f7f5-4556-b2f8-07f9fcee4f46
 
 	/// Table text: whether the campaign is credited with repeat orders.
 	measure 'Repeat Credit' = IF ( [New Customers] = 0, "no new customers", IF ( [Orders] = [New Customers], "none (CPA = CAC)", FORMAT ( [Orders per New Customer], "0.00", "en-US" ) & "×" ) )
 		displayFolder: 2 KPIs
-		lineageTag: a6c6c730-988c-4add-bab8-aded12c3fb5f
+		lineageTag: 6528ad2e-9d08-4740-9f0e-a176437e5171
 
 	/// Spend of the paid channels (Google, Meta, TikTok) in the selection.
 	measure 'Paid Spend' = CALCULATE ( [Spend], 'Dim Campaign'[Is Paid] = TRUE () )
 		formatString: #,##0
 		displayFolder: 3 Paid
-		lineageTag: a3d5e027-890e-4f0c-84d9-628da05cebb7
+		lineageTag: 98e41880-416f-4086-bdcf-ddbba013aad7
 
 	/// Revenue of the paid channels in the selection.
 	measure 'Paid Revenue' = CALCULATE ( [Revenue], 'Dim Campaign'[Is Paid] = TRUE () )
 		formatString: #,##0
 		displayFolder: 3 Paid
-		lineageTag: b7731a02-b8c8-4fef-a917-e16c7cfe2a48
+		lineageTag: a94f95ea-e544-481a-9058-26e489b3307a
 
 	/// Blended paid ROAS = paid revenue / paid spend (Email and Organic excluded).
 	measure 'Paid ROAS' = DIVIDE ( [Paid Revenue], [Paid Spend] )
 		formatString: 0.00
 		displayFolder: 3 Paid
-		lineageTag: 20aa862a-8a31-4495-8d8f-79d827bc128a
+		lineageTag: 398f2b0e-372d-434d-99e9-44aafd84840f
 
 	/// Share of paid spend within the selected paid channels; blank for Email and Organic.
 	measure 'Spend Share' = DIVIDE ( CALCULATE ( [Spend], KEEPFILTERS ( 'Dim Campaign'[Is Paid] = TRUE () ) ), CALCULATE ( [Spend], ALLSELECTED ( 'Dim Campaign' ), 'Dim Campaign'[Is Paid] = TRUE () ) )
 		formatString: 0.0%
 		displayFolder: 3 Paid
-		lineageTag: b5c9ef58-ec0f-420f-8ab8-9c24cfae7422
+		lineageTag: 09712844-0a56-4007-8cc3-036758b4b056
 
 	/// Share of paid revenue within the selected paid channels; blank for Email and Organic.
 	measure 'Revenue Share' = DIVIDE ( CALCULATE ( [Revenue], KEEPFILTERS ( 'Dim Campaign'[Is Paid] = TRUE () ) ), CALCULATE ( [Revenue], ALLSELECTED ( 'Dim Campaign' ), 'Dim Campaign'[Is Paid] = TRUE () ) )
 		formatString: 0.0%
 		displayFolder: 3 Paid
-		lineageTag: 167a2021-a9f8-4a2a-a354-046f005c1196
+		lineageTag: 0763e7d6-fbda-4a1e-8d74-a59e33c05cc4
 
 	/// Revenue share minus spend share, percentage points: positive = earns more than its share of budget.
 	measure 'Share Gap pp' = IF ( ISBLANK ( [Spend Share] ), BLANK (), ( [Revenue Share] - [Spend Share] ) * 100 )
 		formatString: +0.0;-0.0;0.0
 		displayFolder: 3 Paid
-		lineageTag: fb8f7bbc-67c1-4035-abef-8298a52fa48c
+		lineageTag: 190eee36-91a8-416f-916b-5c29ba2fc56f
 
 	/// Dates of the comparison period, e.g. Jan 1–Jun 30.
 	measure 'Prior Period Label' = VAR mn = MIN ( 'Dim Date'[Date] ) VAR mx = MAX ( 'Dim Date'[Date] ) VAR whole = DAY ( mn ) = 1 && mx = EOMONTH ( mx, 0 ) VAR ps = IF ( whole, EDATE ( mn, - ( DATEDIFF ( mn, mx, MONTH ) + 1 ) ), mn - ( INT ( mx - mn ) + 1 ) ) VAR ok = ps >= CALCULATE ( MIN ( 'Dim Date'[Date] ), ALL ( 'Dim Date' ) ) RETURN IF ( ok, FORMAT ( ps, "mmm d", "en-US" ) & "–" & FORMAT ( mn - 1, "mmm d", "en-US" ), BLANK () )
 		displayFolder: 4 Comparison
-		lineageTag: 929877d2-8a4e-4445-b4db-28f1e44879ce
+		lineageTag: b9149c81-9ace-47a6-ae1d-10121ad6d3ec
 
 	/// Paid Spend in the previous period of equal length; blank when it is not fully inside the data.
 	measure 'Prior Paid Spend' = VAR mn = MIN ( 'Dim Date'[Date] ) VAR mx = MAX ( 'Dim Date'[Date] ) VAR whole = DAY ( mn ) = 1 && mx = EOMONTH ( mx, 0 ) VAR ps = IF ( whole, EDATE ( mn, - ( DATEDIFF ( mn, mx, MONTH ) + 1 ) ), mn - ( INT ( mx - mn ) + 1 ) ) VAR ok = ps >= CALCULATE ( MIN ( 'Dim Date'[Date] ), ALL ( 'Dim Date' ) ) RETURN IF ( ok, CALCULATE ( [Paid Spend], DATESBETWEEN ( 'Dim Date'[Date], ps, mn - 1 ) ) )
 		formatString: #,##0
 		displayFolder: 4 Comparison
-		lineageTag: acc11078-58cf-49b7-a548-12e8c08cae64
+		lineageTag: 397728a3-1d73-47c3-8157-628f82077f44
 
 	/// Paid Spend vs the previous period of equal length.
 	measure 'Paid Spend Change %' = DIVIDE ( [Paid Spend] - [Prior Paid Spend], [Prior Paid Spend] )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 4 Comparison
-		lineageTag: 7d6cc95b-dc20-471c-9279-c914a62605da
+		lineageTag: 749597d4-36ed-43c4-9cdb-95f5c32599c8
 
 	/// Paid Revenue in the previous period of equal length; blank when it is not fully inside the data.
 	measure 'Prior Paid Revenue' = VAR mn = MIN ( 'Dim Date'[Date] ) VAR mx = MAX ( 'Dim Date'[Date] ) VAR whole = DAY ( mn ) = 1 && mx = EOMONTH ( mx, 0 ) VAR ps = IF ( whole, EDATE ( mn, - ( DATEDIFF ( mn, mx, MONTH ) + 1 ) ), mn - ( INT ( mx - mn ) + 1 ) ) VAR ok = ps >= CALCULATE ( MIN ( 'Dim Date'[Date] ), ALL ( 'Dim Date' ) ) RETURN IF ( ok, CALCULATE ( [Paid Revenue], DATESBETWEEN ( 'Dim Date'[Date], ps, mn - 1 ) ) )
 		formatString: #,##0
 		displayFolder: 4 Comparison
-		lineageTag: f93b8e46-8fff-41e3-ac86-9ba4ad80f631
+		lineageTag: 222bb79b-9967-4137-a285-afe2f76e77f3
 
 	/// Paid Revenue vs the previous period of equal length.
 	measure 'Paid Revenue Change %' = DIVIDE ( [Paid Revenue] - [Prior Paid Revenue], [Prior Paid Revenue] )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 4 Comparison
-		lineageTag: 08719355-b0e2-4e87-927d-c5c1171ca652
+		lineageTag: d608012c-dc0b-4aa7-b3e4-d19c2abbf283
 
 	/// Paid ROAS in the previous period of equal length; blank when it is not fully inside the data.
 	measure 'Prior Paid ROAS' = VAR mn = MIN ( 'Dim Date'[Date] ) VAR mx = MAX ( 'Dim Date'[Date] ) VAR whole = DAY ( mn ) = 1 && mx = EOMONTH ( mx, 0 ) VAR ps = IF ( whole, EDATE ( mn, - ( DATEDIFF ( mn, mx, MONTH ) + 1 ) ), mn - ( INT ( mx - mn ) + 1 ) ) VAR ok = ps >= CALCULATE ( MIN ( 'Dim Date'[Date] ), ALL ( 'Dim Date' ) ) RETURN IF ( ok, CALCULATE ( [Paid ROAS], DATESBETWEEN ( 'Dim Date'[Date], ps, mn - 1 ) ) )
 		formatString: 0.00
 		displayFolder: 4 Comparison
-		lineageTag: b7575a99-125a-426d-8961-cc9a9dff4b0f
+		lineageTag: e66a92fd-f283-4a18-bc5b-307848e676d8
 
 	/// Paid ROAS vs the previous period of equal length.
 	measure 'Paid ROAS Change %' = DIVIDE ( [Paid ROAS] - [Prior Paid ROAS], [Prior Paid ROAS] )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 4 Comparison
-		lineageTag: c3ae2027-bef0-4f71-b1ff-fcbefc2c99d9
+		lineageTag: 32679e3b-af80-4563-b963-367ee281c878
 
 	/// Card change line for Paid ROAS vs the previous period of equal length.
 	measure 'Δ Paid ROAS' = IF ( ISBLANK ( [Paid ROAS Change %] ), "No comparable period", IF ( ABS ( [Paid ROAS Change %] ) < 0.0005, "● ", IF ( [Paid ROAS Change %] > 0, "▲ ", "▼ " ) ) & FORMAT ( ABS ( [Paid ROAS Change %] ), "0.0%", "en-US" ) & " vs " & [Prior Period Label] )
 		displayFolder: 4 Comparison
-		lineageTag: e104ac16-95c3-4bbc-b791-aaae3c2abd43
+		lineageTag: b5845a53-6327-4091-8979-89b0919e1f49
 
 	/// Colour of the Paid ROAS change line: blue up, red down, grey when not comparable.
 	measure 'Δ Paid ROAS Color' = IF ( ISBLANK ( [Paid ROAS Change %] ) || ABS ( [Paid ROAS Change %] ) < 0.0005, "#5B6C86", IF ( [Paid ROAS Change %] > 0, "#2166AC", "#B2182B" ) )
 		displayFolder: 4 Comparison
-		lineageTag: 6c85713b-0584-4732-9c00-ddb7efcd862c
+		lineageTag: f0e21495-3a67-44c2-9a69-ad3c6ae10a33
 
 	/// Card change line for Paid Revenue vs the previous period of equal length.
 	measure 'Δ Paid Revenue' = IF ( ISBLANK ( [Paid Revenue Change %] ), "No comparable period", IF ( ABS ( [Paid Revenue Change %] ) < 0.0005, "● ", IF ( [Paid Revenue Change %] > 0, "▲ ", "▼ " ) ) & FORMAT ( ABS ( [Paid Revenue Change %] ), "0.0%", "en-US" ) & " vs " & [Prior Period Label] )
 		displayFolder: 4 Comparison
-		lineageTag: fc8a4cc5-d7b3-4ff1-96bf-7a41ff5a5fb0
+		lineageTag: 51ac8c56-0234-44d2-a534-125d0c54189a
 
 	/// Colour of the Paid Revenue change line: blue up, red down, grey when not comparable.
 	measure 'Δ Paid Revenue Color' = IF ( ISBLANK ( [Paid Revenue Change %] ) || ABS ( [Paid Revenue Change %] ) < 0.0005, "#5B6C86", IF ( [Paid Revenue Change %] > 0, "#2166AC", "#B2182B" ) )
 		displayFolder: 4 Comparison
-		lineageTag: 87ec678b-8001-4bc2-808b-ff70455ec9b5
+		lineageTag: 30f7f94b-9ac1-4bc3-b52a-82807c7cae1d
 
 	/// Card change line for Paid Spend vs the previous period of equal length.
 	measure 'Δ Paid Spend' = IF ( ISBLANK ( [Paid Spend Change %] ), "No comparable period", IF ( ABS ( [Paid Spend Change %] ) < 0.0005, "● ", IF ( [Paid Spend Change %] > 0, "▲ ", "▼ " ) ) & FORMAT ( ABS ( [Paid Spend Change %] ), "0.0%", "en-US" ) & " vs " & [Prior Period Label] )
 		displayFolder: 4 Comparison
-		lineageTag: 828befc7-8e87-421a-ac44-134da7b06cb1
+		lineageTag: 04f9a945-4609-4335-9f4e-3dec27f0b797
 
 	/// Colour of the Paid Spend change line: grey (more spend is neither good nor bad).
 	measure 'Δ Paid Spend Color' = "#5B6C86"
 		displayFolder: 4 Comparison
-		lineageTag: 0e646495-65b6-4d7d-8ab4-d4be7a968101
+		lineageTag: 95f0947c-b45e-4f77-816b-580c06ae7cce
 
 	/// Paid ROAS for the card.
 	measure 'Card Paid ROAS' = FORMAT ( [Paid ROAS], "0.00", "en-US" ) & "×"
 		displayFolder: 5 Cards
-		lineageTag: c596723b-3a77-45b0-9bc4-9d0603dbe9a5
+		lineageTag: b6e3ad49-79f9-45ef-a97d-89538e47e126
 
 	/// Paid spend for the card.
 	measure 'Card Paid Spend' = VAR v = [Paid Spend] RETURN IF ( ABS ( v ) >= 1000000, FORMAT ( DIVIDE ( v, 1000000 ), "0.00", "en-US" ) & "M TRY", IF ( ABS ( v ) >= 1000, FORMAT ( DIVIDE ( v, 1000 ), "0.0", "en-US" ) & "K TRY", FORMAT ( v, "#,##0", "en-US" ) & " TRY" ) )
 		displayFolder: 5 Cards
-		lineageTag: f1ea3df2-4596-4575-a57a-d2cfdd3858da
+		lineageTag: 6dc494c6-a039-4f2a-bb3a-28fc9a4457d7
 
 	/// Paid revenue for the card.
 	measure 'Card Paid Revenue' = VAR v = [Paid Revenue] RETURN IF ( ABS ( v ) >= 1000000, FORMAT ( DIVIDE ( v, 1000000 ), "0.00", "en-US" ) & "M TRY", IF ( ABS ( v ) >= 1000, FORMAT ( DIVIDE ( v, 1000 ), "0.0", "en-US" ) & "K TRY", FORMAT ( v, "#,##0", "en-US" ) & " TRY" ) )
 		displayFolder: 5 Cards
-		lineageTag: 1e39fb31-9812-4940-9500-f2b7d6593e89
+		lineageTag: d5fd6d97-edf8-4ef9-85f4-25463d990fbc
 
 	/// Donor channel picked on the Budget shift page (default TikTok).
 	measure 'Selected Donor' = SELECTEDVALUE ( 'Donor Channel'[Donor], "TikTok" )
 		displayFolder: 6 Budget Shift
-		lineageTag: fe00e546-489a-4ead-b107-3efe6b989f9a
+		lineageTag: 365e1ef2-2f25-4fd1-a098-1ff28cdae54e
 
 	/// Recipient channel picked on the Budget shift page (default Google).
 	measure 'Selected Recipient' = SELECTEDVALUE ( 'Recipient Channel'[Recipient], "Google" )
 		displayFolder: 6 Budget Shift
-		lineageTag: 61f04fb0-7f02-4f82-8baf-b7d3e8ae2715
+		lineageTag: b4b4cf32-63b3-4ecc-8c76-11d95efadf25
 
 	/// TRY moved from donor to recipient (what-if, default 50,000).
 	measure 'Shift Value' = SELECTEDVALUE ( 'Shift Amount'[Shift Amount], 50000 )
 		formatString: #,##0
 		displayFolder: 6 Budget Shift
-		lineageTag: 1740cb88-6e0e-47ea-8378-c2af9d6b1a2f
+		lineageTag: 66a3ba43-15c3-4b33-9def-9289a383d315
 
 	/// Change to the recipient's ROAS on the shifted spend (what-if, default 0 = constant returns).
-	measure 'Sensitivity Value' = SELECTEDVALUE ( 'Return Sensitivity'[Return Sensitivity], 0 )
+	measure 'Sensitivity Value' = DIVIDE ( SELECTEDVALUE ( 'Return Sensitivity'[Return Change %], 0 ), 100 )
 		formatString: +0%;-0%;0%
 		displayFolder: 6 Budget Shift
-		lineageTag: ba3471a5-b04b-4099-ba3c-b910848fca6e
+		lineageTag: 3c32d878-104c-4975-a584-723f098258db
 
 	/// Full-period ROAS of the donor channel (date filters apply, campaign filters do not).
 	measure 'Donor ROAS' = VAR c = [Selected Donor] RETURN CALCULATE ( [ROAS], REMOVEFILTERS ( 'Dim Campaign' ), 'Dim Campaign'[Channel] = c )
 		formatString: 0.00
 		displayFolder: 6 Budget Shift
-		lineageTag: a72acb54-0825-4be5-8d85-7e1e02e278c5
+		lineageTag: 6831a9ca-221f-4408-bc65-0932f99081b2
 
 	/// Full-period ROAS of the recipient channel (date filters apply, campaign filters do not).
 	measure 'Recipient ROAS' = VAR c = [Selected Recipient] RETURN CALCULATE ( [ROAS], REMOVEFILTERS ( 'Dim Campaign' ), 'Dim Campaign'[Channel] = c )
 		formatString: 0.00
 		displayFolder: 6 Budget Shift
-		lineageTag: e50dbd67-bbdc-4c96-bf10-222de6c10498
+		lineageTag: fe6c0e2f-5891-4e74-b47a-f39de30b3834
 
 	/// Revenue the donor no longer earns on the shifted spend, at its current ROAS.
 	measure 'Revenue Forgone' = IF ( [Selected Donor] = [Selected Recipient], BLANK (), [Shift Value] * [Donor ROAS] )
 		formatString: #,##0
 		displayFolder: 6 Budget Shift
-		lineageTag: 9cf0f1f4-d360-4600-aeac-4da47443d05a
+		lineageTag: 73dd01bf-1e8e-458a-ae71-51475fea4eb9
 
 	/// Revenue the recipient earns on the shifted spend at its current ROAS, adjusted by the sensitivity.
 	measure 'Revenue Gained' = IF ( [Selected Donor] = [Selected Recipient], BLANK (), [Shift Value] * [Recipient ROAS] * ( 1 + [Sensitivity Value] ) )
 		formatString: #,##0
 		displayFolder: 6 Budget Shift
-		lineageTag: 2d5bc8c9-7c83-442f-9717-89409a17e376
+		lineageTag: db780db5-e93f-441e-ac67-b9353bd105f2
 
 	/// Revenue gained minus revenue forgone (illustrative; returns are constant in this data).
 	measure 'Net Revenue Change' = [Revenue Gained] - [Revenue Forgone]
 		formatString: +#,##0;-#,##0;0
 		displayFolder: 6 Budget Shift
-		lineageTag: 56755e40-1dc5-49a2-8ff0-204bfe915b12
+		lineageTag: f2aa981e-c44f-49f7-a0a7-9ca940cb464a
 
 	/// How far the recipient's return on the extra spend can fall before the shift gains nothing (recipient return = donor ROAS).
 	measure 'Break-even Sensitivity' = IF ( [Selected Donor] = [Selected Recipient], BLANK (), DIVIDE ( [Donor ROAS], [Recipient ROAS] ) - 1 )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 6 Budget Shift
-		lineageTag: d6101fb0-e768-4d74-b63d-3afbc6982c6f
+		lineageTag: c220bae2-04cf-44ae-a59d-63fc44221ae8
 
 	/// Constant 0 for the break-even reference on the sensitivity chart.
 	measure 'Zero Line' = 0
 		formatString: #,##0
 		displayFolder: 6 Budget Shift
-		lineageTag: 2e80a7b1-8451-477c-9036-750400b20069
+		lineageTag: 8d1d3f43-7e3a-4442-83e9-14702fc31ada
 
 	/// Revenue Forgone for the card.
 	measure 'Card Revenue Forgone' = VAR v = [Revenue Forgone] RETURN IF ( ISBLANK ( v ), "Pick two channels", IF ( ABS ( v ) >= 1000000, FORMAT ( DIVIDE ( v, 1000000 ), "0.00", "en-US" ) & "M TRY", IF ( ABS ( v ) >= 1000, FORMAT ( DIVIDE ( v, 1000 ), "0.0", "en-US" ) & "K TRY", FORMAT ( v, "#,##0", "en-US" ) & " TRY" ) ) )
 		displayFolder: 5 Cards
-		lineageTag: 2650afa7-78df-4393-949f-a3c09c95de91
+		lineageTag: 6cb45784-08ae-4590-b2a0-1c3f7877fe4d
 
 	/// Revenue Gained for the card.
 	measure 'Card Revenue Gained' = VAR v = [Revenue Gained] RETURN IF ( ISBLANK ( v ), "Pick two channels", IF ( ABS ( v ) >= 1000000, FORMAT ( DIVIDE ( v, 1000000 ), "0.00", "en-US" ) & "M TRY", IF ( ABS ( v ) >= 1000, FORMAT ( DIVIDE ( v, 1000 ), "0.0", "en-US" ) & "K TRY", FORMAT ( v, "#,##0", "en-US" ) & " TRY" ) ) )
 		displayFolder: 5 Cards
-		lineageTag: 1e5dc4ea-5cef-4b9c-b539-0de21fadafb4
+		lineageTag: 0a85c505-bb9b-4abb-9355-c7c93f80e07e
 
 	/// Net revenue change for the card, with its sign.
 	measure 'Card Net Revenue Change' = VAR v = [Net Revenue Change] RETURN IF ( [Selected Donor] = [Selected Recipient], "Pick two channels", IF ( v >= 0, "+", "-" ) & IF ( ABS ( ABS ( v ) ) >= 1000000, FORMAT ( DIVIDE ( ABS ( v ), 1000000 ), "0.00", "en-US" ) & "M TRY", IF ( ABS ( ABS ( v ) ) >= 1000, FORMAT ( DIVIDE ( ABS ( v ), 1000 ), "0.0", "en-US" ) & "K TRY", FORMAT ( ABS ( v ), "#,##0", "en-US" ) & " TRY" ) ) )
 		displayFolder: 5 Cards
-		lineageTag: 67928dc7-c40c-40a7-9d07-9e30badf9c01
+		lineageTag: 4ac14de9-bdd2-4b01-8041-511e4e10e284
 
 	/// Break-even sensitivity for the card.
 	measure 'Card Break-even' = IF ( [Selected Donor] = [Selected Recipient], "Pick two channels", FORMAT ( [Break-even Sensitivity], "+0%;-0%;0%", "en-US" ) )
 		displayFolder: 5 Cards
-		lineageTag: 3102785c-ea80-48f5-8b4b-3ca0c544c939
+		lineageTag: d75efbcf-a71c-48ab-b15d-c5a92ebb43e1
 
 	/// Overview headline: blended paid ROAS and spend, and its change on the previous period when there is one. At most 75 characters.
 	measure 'Title Overview' = VAR l = "Paid ROAS " & FORMAT ( [Paid ROAS], "0.00", "en-US" ) & "× on " & IF ( ABS ( [Paid Spend] ) >= 1000000, FORMAT ( DIVIDE ( [Paid Spend], 1000000 ), "0.00", "en-US" ) & "M TRY", IF ( ABS ( [Paid Spend] ) >= 1000, FORMAT ( DIVIDE ( [Paid Spend], 1000 ), "0.0", "en-US" ) & "K TRY", FORMAT ( [Paid Spend], "#,##0", "en-US" ) & " TRY" ) ) & " spend" & IF ( ISBLANK ( [Paid ROAS Change %] ), "", ", " & IF ( [Paid ROAS Change %] >= 0, "up ", "down " ) & FORMAT ( ABS ( [Paid ROAS Change %] ), "0.0%", "en-US" ) & " on " & [Prior Period Label] ) RETURN IF ( LEN ( l ) <= 75, l, "Paid ROAS " & FORMAT ( [Paid ROAS], "0.00", "en-US" ) & "× on " & IF ( ABS ( [Paid Spend] ) >= 1000000, FORMAT ( DIVIDE ( [Paid Spend], 1000000 ), "0.00", "en-US" ) & "M TRY", IF ( ABS ( [Paid Spend] ) >= 1000, FORMAT ( DIVIDE ( [Paid Spend], 1000 ), "0.0", "en-US" ) & "K TRY", FORMAT ( [Paid Spend], "#,##0", "en-US" ) & " TRY" ) ) & " spend" )
 		displayFolder: 7 Titles
-		lineageTag: e416d33d-30fe-44f6-b219-ce466cddc094
+		lineageTag: 4fd7b113-94b1-4448-93bd-3fbdfc57ce99
 
 	/// Channels headline: the best and worst paid ROAS in the selection. At most 75 characters.
 	measure 'Title Channels' = VAR l = VAR ch = CALCULATETABLE ( VALUES ( 'Dim Campaign'[Channel] ), 'Dim Campaign'[Is Paid] = TRUE () ) VAR hi = TOPN ( 1, ch, [ROAS], DESC ) VAR lo = TOPN ( 1, ch, [ROAS], ASC ) RETURN IF ( COUNTROWS ( ch ) = 0, "No paid channel in this selection", IF ( COUNTROWS ( ch ) = 1, MAXX ( hi, 'Dim Campaign'[Channel] ) & " returns " & FORMAT ( [Paid ROAS], "0.00", "en-US" ) & "× per TRY spent", MAXX ( hi, 'Dim Campaign'[Channel] ) & " returns " & FORMAT ( MAXX ( hi, [ROAS] ), "0.00", "en-US" ) & "× per TRY spent, " & MAXX ( lo, 'Dim Campaign'[Channel] ) & " " & FORMAT ( MAXX ( lo, [ROAS] ), "0.00", "en-US" ) & "×" ) ) RETURN IF ( LEN ( l ) <= 75, l, "Paid ROAS by channel" )
 		displayFolder: 7 Titles
-		lineageTag: feeb9f6b-469b-475d-8c54-8ffd2139220f
+		lineageTag: 2e6a4929-c6d6-417d-a336-377a927d7793
 
 	/// Campaigns headline: lowest paid CPA channel and highest paid CAC channel in the selection. At most 75 characters.
 	measure 'Title Campaigns' = VAR l = VAR ch = CALCULATETABLE ( VALUES ( 'Dim Campaign'[Channel] ), 'Dim Campaign'[Is Paid] = TRUE () ) VAR a = TOPN ( 1, ch, [CPA], ASC ) VAR b = TOPN ( 1, ch, [CAC], DESC ) VAR na = MAXX ( a, 'Dim Campaign'[Channel] ) VAR nb = MAXX ( b, 'Dim Campaign'[Channel] ) VAR ca = "cheapest paid orders (" & FORMAT ( MAXX ( a, [CPA] ), "#,##0", "en-US" ) & " TRY)" VAR cb = "dearest new customers (" & FORMAT ( MAXX ( b, [CAC] ), "#,##0", "en-US" ) & " TRY)" RETURN IF ( COUNTROWS ( ch ) < 2, "Cost per order and per new customer by campaign", IF ( na = nb, na & ": " & ca & ", " & cb, na & " has the " & ca & ", " & nb & " the " & cb ) ) RETURN IF ( LEN ( l ) <= 75, l, "Cost per order and per new customer by campaign" )
 		displayFolder: 7 Titles
-		lineageTag: 42086757-5c58-47ad-83d2-a96dbca8c934
+		lineageTag: ac27bc0c-02d6-4f14-ad92-e7f8104352a9
 
 	/// Budget shift headline: the net revenue change of the shift at the chosen sensitivity. At most 85 characters.
 	measure 'Title Budget Shift' = VAR l = IF ( [Selected Donor] = [Selected Recipient], "Pick a donor and a different recipient channel", "Moving " & IF ( ABS ( [Shift Value] ) >= 1000000, FORMAT ( DIVIDE ( [Shift Value], 1000000 ), "0.00", "en-US" ) & "M TRY", IF ( ABS ( [Shift Value] ) >= 1000, FORMAT ( DIVIDE ( [Shift Value], 1000 ), "0.0", "en-US" ) & "K TRY", FORMAT ( [Shift Value], "#,##0", "en-US" ) & " TRY" ) ) & " from " & [Selected Donor] & " to " & [Selected Recipient] & ": " & IF ( [Net Revenue Change] >= 0, "+", "-" ) & IF ( ABS ( ABS ( [Net Revenue Change] ) ) >= 1000000, FORMAT ( DIVIDE ( ABS ( [Net Revenue Change] ), 1000000 ), "0.00", "en-US" ) & "M TRY", IF ( ABS ( ABS ( [Net Revenue Change] ) ) >= 1000, FORMAT ( DIVIDE ( ABS ( [Net Revenue Change] ), 1000 ), "0.0", "en-US" ) & "K TRY", FORMAT ( ABS ( [Net Revenue Change] ), "#,##0", "en-US" ) & " TRY" ) ) & " revenue (illustrative)" ) RETURN IF ( LEN ( l ) <= 85, l, "Budget shift: " & IF ( [Net Revenue Change] >= 0, "+", "-" ) & IF ( ABS ( ABS ( [Net Revenue Change] ) ) >= 1000000, FORMAT ( DIVIDE ( ABS ( [Net Revenue Change] ), 1000000 ), "0.00", "en-US" ) & "M TRY", IF ( ABS ( ABS ( [Net Revenue Change] ) ) >= 1000, FORMAT ( DIVIDE ( ABS ( [Net Revenue Change] ), 1000 ), "0.0", "en-US" ) & "K TRY", FORMAT ( ABS ( [Net Revenue Change] ), "#,##0", "en-US" ) & " TRY" ) ) & " revenue (illustrative)" )
 		displayFolder: 7 Titles
-		lineageTag: ed6b02fe-a6b0-4805-8c85-be2f4f1776d1
+		lineageTag: a448022b-9111-42fd-81fe-4eccab87fc85
 
 	/// P09 sentence under the Overview trend: paid revenue change against the spend change, and where to look next. At most 150 characters.
 	measure 'So What Trend' = VAR l = IF ( ISBLANK ( [Paid Revenue Change %] ), "No comparable period: start the date range after the first day to compare it with the period before.", "Paid revenue " & IF ( [Paid Revenue Change %] >= 0, "rose ", "fell " ) & FORMAT ( ABS ( [Paid Revenue Change %] ), "0%", "en-US" ) & " while spend changed " & FORMAT ( [Paid Spend Change %], "+0%;-0%;0%", "en-US" ) & " vs " & [Prior Period Label] & ". Next: see which channel drove it on Channels." ) RETURN IF ( LEN ( l ) <= 150, l, "Compare paid revenue and spend by month; Channels shows which channel drove the change." )
 		displayFolder: 8 So What
-		lineageTag: 0488c038-3319-462b-a0cb-def5c7d810b9
+		lineageTag: dc4abbed-f080-4295-8bae-e36e146383e3
 
 	/// P09 sentence under the ROAS bar: the ROAS gap between best and worst paid channel and the next step. At most 150 characters.
 	measure 'So What ROAS' = VAR l = VAR ch = CALCULATETABLE ( VALUES ( 'Dim Campaign'[Channel] ), 'Dim Campaign'[Is Paid] = TRUE () ) VAR hi = TOPN ( 1, ch, [ROAS], DESC ) VAR lo = TOPN ( 1, ch, [ROAS], ASC ) RETURN IF ( COUNTROWS ( ch ) < 2, "Select two or more paid channels to compare their return per TRY.", "Each TRY in " & MAXX ( hi, 'Dim Campaign'[Channel] ) & " returns " & FORMAT ( MAXX ( hi, [ROAS] ) - MAXX ( lo, [ROAS] ), "0.00", "en-US" ) & "× more than in " & MAXX ( lo, 'Dim Campaign'[Channel] ) & ". Next: size a shift from " & MAXX ( lo, 'Dim Campaign'[Channel] ) & " to " & MAXX ( hi, 'Dim Campaign'[Channel] ) & " on Budget shift." ) RETURN IF ( LEN ( l ) <= 150, l, "Paid channels differ in return per TRY; size a shift on the Budget shift page." )
 		displayFolder: 8 So What
-		lineageTag: ba5a118d-978c-4de7-9e6c-821ed12437c1
+		lineageTag: 8b5f526f-42e6-4e82-a6bf-416e0b45446b
 
 	/// P09 sentence under the share chart: the largest positive and negative gap between revenue and spend share. At most 150 characters.
 	measure 'So What Shares' = VAR l = VAR ts = [Paid Spend] VAR trv = [Paid Revenue] VAR ch = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( 'Dim Campaign'[Channel] ), 'Dim Campaign'[Is Paid] = TRUE () ), "@g", ( DIVIDE ( [Revenue], trv ) - DIVIDE ( [Spend], ts ) ) * 100 ) VAR hi = TOPN ( 1, ch, [@g], DESC ) VAR lo = TOPN ( 1, ch, [@g], ASC ) RETURN IF ( COUNTROWS ( ch ) < 2, "Shares need two or more paid channels in the selection.", MAXX ( hi, 'Dim Campaign'[Channel] ) & " earns " & FORMAT ( MAXX ( hi, [@g] ), "+0.0;-0.0", "en-US" ) & " pp more revenue share than spend share; " & MAXX ( lo, 'Dim Campaign'[Channel] ) & " " & FORMAT ( MAXX ( lo, [@g] ), "+0.0;-0.0", "en-US" ) & " pp. Next: test the shift before moving budget." ) RETURN IF ( LEN ( l ) <= 150, l, "Revenue share vs spend share among the selected paid channels." )
 		displayFolder: 8 So What
-		lineageTag: 96463511-37db-4918-acb4-2aa4eb6935cf
+		lineageTag: 836f36f2-90a0-4eab-be14-dd8cd681db18
 
 	/// P09 sentence under the CPA vs CAC scatter: how many selected paid campaigns have CPA = CAC by construction. At most 90 characters.
 	measure 'So What Campaigns' = VAR l = VAR c = CALCULATETABLE ( VALUES ( 'Dim Campaign'[Campaign Id] ), 'Dim Campaign'[Is Paid] = TRUE () ) VAR eq = COUNTROWS ( FILTER ( c, [Orders] > 0 && [Orders] = [New Customers] ) ) RETURN FORMAT ( eq, "0", "en-US" ) & " of " & FORMAT ( COUNTROWS ( c ), "0", "en-US" ) & " paid campaigns: CPA = CAC by construction. Next: compare channels on CPA." RETURN IF ( LEN ( l ) <= 90, l, "CPA = CAC for most campaigns by construction; compare channels on CPA." )
 		displayFolder: 8 So What
-		lineageTag: 61b8cdb5-ef0f-4dd9-bd74-309cb9ead64b
+		lineageTag: d55c2f67-ed52-4fc3-b4a5-bc7405f96e32
 
 	/// P09 sentence under the sensitivity chart: how far the recipient's return can fall before the shift breaks even, and the next action. At most 160 characters.
 	measure 'So What Shift' = VAR l = IF ( [Selected Donor] = [Selected Recipient], "Pick two different channels to size a shift.", "Break-even: the shift gains nothing if " & [Selected Recipient] & "'s return on the extra spend falls " & FORMAT ( ABS ( [Break-even Sensitivity] ), "0%", "en-US" ) & " to " & FORMAT ( [Donor ROAS], "0.00", "en-US" ) & "×. Next: test it with a geo pilot before moving budget." ) RETURN IF ( LEN ( l ) <= 160, l, "Shift sized at constant returns; test with a geo pilot before moving budget." )
 		displayFolder: 8 So What
-		lineageTag: 14109afb-8ff9-4d3a-929b-1e978544e88f
+		lineageTag: 6d120f6d-cdb7-4356-9b42-dc3a06594160
 
 	/// Footer: source, period, currency, the synthetic-data caveat and the refresh date.
 	measure 'Footer Text' = "elfakb campaigns_daily (synthetic, MIT) · 2025 · TRY · ratios are generator settings, not market response · refreshed " & FORMAT ( MAX ( 'Refresh Info'[Refreshed] ), "d mmm yyyy", "en-US" )
 		displayFolder: 9 Report
-		lineageTag: ce42d645-c749-48f3-b17b-b8acfefd5e07
+		lineageTag: f8a8822d-1bf0-4ef3-973b-278c958307da
 
 	/// Grey for card lines that carry context, not a change.
 	measure 'Δ Neutral Color' = "#5B6C86"
 		displayFolder: 9 Report
-		lineageTag: ca8a7749-4aea-4988-8314-c6c528595aa9
+		lineageTag: b80bf991-0d90-48a0-84e7-f99a6d2d04b7
 
 	column Hidden
 		dataType: string
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: ab046df7-414d-492c-9ba9-d4a0b790bdd9
+		lineageTag: 5e71e821-be03-4e05-bce2-ffaf430e167f
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Hidden]

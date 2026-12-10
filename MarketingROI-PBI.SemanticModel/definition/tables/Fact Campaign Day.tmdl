@@ -1,6 +1,6 @@
 /// One row per campaign and day (13 campaigns x 365 days of 2025 = 4,745 rows). Amounts in TRY. Synthetic: the generator backs spend out of orders, so ROAS, CPA and CAC are its settings. Source: data/clean/fact_campaign_day.csv.
 table 'Fact Campaign Day'
-	lineageTag: c5ce44c0-f2ab-4989-a590-e15fad78d5b4
+	lineageTag: 0f92ae95-741c-4248-828f-3a2b37e803ff
 
 	/// Calendar date. Foreign key to Dim Date.
 	column Date
@@ -8,7 +8,7 @@ table 'Fact Campaign Day'
 		formatString: dd-mmm-yyyy
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: 24e66feb-e15d-4b0c-bb2e-fa2fdcdfd5ff
+		lineageTag: f2c8a3eb-efb5-4b8e-bdc8-8fbe8c0e83a9
 		summarizeBy: none
 		sourceColumn: Date
 
@@ -19,7 +19,7 @@ table 'Fact Campaign Day'
 		dataType: string
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: 531583a1-ceca-411e-b5d9-10c59f49fd39
+		lineageTag: 354bd7ee-dd78-4cce-b5d4-dd606ab93a3b
 		summarizeBy: none
 		sourceColumn: Campaign Id
 
@@ -31,7 +31,7 @@ table 'Fact Campaign Day'
 		formatString: #,##0.00
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: 9aa7808b-a544-4759-bf9d-61aa2c89eef9
+		lineageTag: f137edd8-7b91-4df2-8f93-f2a6b9402237
 		summarizeBy: none
 		sourceColumn: Spend
 
@@ -43,7 +43,7 @@ table 'Fact Campaign Day'
 		formatString: #,##0
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: a2a274f7-314e-4191-b86a-0f05c7dab671
+		lineageTag: 536b6261-fab9-48bd-b2a1-adc2d06cd278
 		summarizeBy: none
 		sourceColumn: Impressions
 
@@ -55,7 +55,7 @@ table 'Fact Campaign Day'
 		formatString: #,##0
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: afa48e17-cbc1-40a9-bd71-3e81e8573e27
+		lineageTag: 6ecd6798-2c1b-467a-950a-a7e5c6fdbea3
 		summarizeBy: none
 		sourceColumn: Clicks
 
@@ -67,7 +67,7 @@ table 'Fact Campaign Day'
 		formatString: #,##0
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: 23bf52c3-a27b-4d42-90a5-7774b6a5317a
+		lineageTag: c0421df3-3228-47b3-8b2f-0d193a893f44
 		summarizeBy: none
 		sourceColumn: Leads
 
@@ -79,7 +79,7 @@ table 'Fact Campaign Day'
 		formatString: #,##0
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: f3f2e8b3-57bc-4fd3-94f0-8070e1701d11
+		lineageTag: 6196e8a2-fc95-4fbe-b871-603d7efa210b
 		summarizeBy: none
 		sourceColumn: Orders
 
@@ -91,7 +91,7 @@ table 'Fact Campaign Day'
 		formatString: #,##0
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: ee90b7fd-ac20-4894-8687-f0f1f9b2bcb2
+		lineageTag: f80d24aa-f8c9-4d8b-8c3e-6d47dbf252c7
 		summarizeBy: none
 		sourceColumn: New Customers
 
@@ -103,7 +103,7 @@ table 'Fact Campaign Day'
 		formatString: #,##0.00
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: febddb0f-db0d-4448-956c-c55dddbdd24e
+		lineageTag: abca240d-5993-428a-a890-5d1bc0979076
 		summarizeBy: none
 		sourceColumn: Revenue
 

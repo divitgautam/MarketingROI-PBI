@@ -52,5 +52,6 @@
 | Shift: net change | 115141.3827985762 | 115141.382783996 | yes |
 | Shift: break-even | -0.4960349961046846 | -0.496034996 | yes |
 | Campaigns headline | Meta: cheapest paid orders (142 TRY), dearest new customers (269 TRY) | Meta: cheapest paid orders (142 TRY), dearest new customers (269 TRY) | yes |
+| Shares sentence | Google earns +7.9 pp more revenue share than spend share; TikTok -6.9 pp. Next: test the shift before moving budget. | Google earns +7.9 pp more revenue share than spend share; TikTok -6.9 pp. Next: test the shift before moving budget. | yes |
 
-50 of 50 checks pass.
+51 of 51 checks pass.

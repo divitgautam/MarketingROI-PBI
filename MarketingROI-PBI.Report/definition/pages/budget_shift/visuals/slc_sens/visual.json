@@ -24,11 +24,11 @@
                       "Entity": "Return Sensitivity"
                     }
                   },
-                  "Property": "Return Sensitivity"
+                  "Property": "Return Change %"
                 }
               },
-              "queryRef": "Return Sensitivity.Return Sensitivity",
-              "nativeQueryRef": "Return Sensitivity",
+              "queryRef": "Return Sensitivity.Return Change %",
+              "nativeQueryRef": "Return Change %",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Change in recipient return (none selected = 0%)'"
+                  "Value": "'Change in recipient return'"
                 }
               }
             },
@@ -106,6 +106,53 @@
                 "Literal": {
                   "Value": "10D"
                 }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "s",
+                    "Entity": "Return Sensitivity",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "s"
+                                }
+                              },
+                              "Property": "Return Change %"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "0L"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
@@ -228,7 +275,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Change in recipient return (none selected = 0%) filter'"
+                  "Value": "'Change in recipient return filter'"
                 }
               }
             }
