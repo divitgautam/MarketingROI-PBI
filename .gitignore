@@ -1,4 +1,4 @@
-data/
+data/*
 *.pbix
 .pbi/
 **/.pbi/localSettings.json
