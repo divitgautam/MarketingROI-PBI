@@ -1,4 +1,6 @@
 data/*
+!data/SOURCE.md
+!data/LICENSE_source.txt
 *.pbix
 .pbi/
 **/.pbi/localSettings.json

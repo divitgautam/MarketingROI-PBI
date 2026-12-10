@@ -11,7 +11,7 @@
 - Blended paid ROAS FY 3.9357; H1 3.3761 → H2 4.3607 (+29.2%). Google 4.64, Meta 3.83, TikTok 2.34. Hook holds: Meta lowest paid CPA (141.86) and highest CAC (268.70).
 **Open (owner: task):**
 1. Divit: review PLAN.md (revised), egm_PLAN.md decisions, audit.md, reconciliation.md
-2. Divit: OK to fetch the elfakb LICENSE at commit ad40547 into data/LICENSE_source.txt
+2. Done 2026-12-10: elfakb MIT LICENSE in data/LICENSE_source.txt (copyright line is the placeholder `<Your Name>`; credit elfakb)
 3. Claude (next session): Phase 2 notebooks (config.json, data_io, delete 05b + BOOKS), then Phase 4 model/report
 **Budgets used / left:** export rounds 0/3 · API none
 **Next step:** Divit reviews; then a fresh session for notebooks + model (one phase per session)

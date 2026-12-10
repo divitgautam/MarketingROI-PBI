@@ -16,3 +16,5 @@
 - Phase 0: feature line in tools_and_trends.md; kit (toolkit 1.5.0 + Blinkit templates + check_text_lengths); .venv.
 - Phase 1 audit (_build/audit.py → docs/audit.md): checks pass; TRY; generator sets ROAS; 7/13 campaigns new_customers = conversions.
 - Phase 2 R1 (_build/prepare.py, reconcile.py → docs/reconciliation.md): 360 totals equal, 42 KPIs agree. Stopped for review.
+
+- 2026-12-10 17:29 UTC Claude: fetched elfakb MIT LICENSE (ad40547) to data/LICENSE_source.txt with Divit's OK; .gitignore exception; SOURCE.md notes the placeholder copyright. Not pushed.
