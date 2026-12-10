@@ -23,3 +23,4 @@
 - 2026-12-10 18:10 UTC Claude: round 1 PDF scored 5/10 (gated: Channels sentence +0.0 pp; page 4 exported zoomed). Fixed share sentence (live-tested), K format, total row, scatter subtitle, picker defaults; preflight PASSED. Round 2 export pending.
 - 2026-12-10 18:17 UTC Claude: round 2 = 9.0/10 (51/51 live). Fixed table K format (Spend K measure), sensitivity int column with 0 default, subtitle; preflight PASSED. Round 3 (last) pending.
 - 2026-12-10 18:22 UTC Claude: round 3 = 9.75/10 (51/51 live, text OK). Phase 4 done. Next: notebooks 03-05, then Phase 9 publish. Not pushed.
+- 2026-12-10 18:31 UTC Claude: notebooks 03-05 executed (forecast backtest, Q1-Q5 matched-week bootstrap, bridge, ROAS factors, pilot grid, margin check); docs/data_science_review.md written. Findings: Meta acq ROAS 2.24 < TikTok 2.33; TikTok gross-margin return 0.93. Next: Phase 9 publish. Not pushed.

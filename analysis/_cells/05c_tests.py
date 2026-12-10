@@ -1,27 +1,42 @@
 # %% [markdown]
-# ## D. Recommendations as tests, with sample sizes
-# Every recommendation becomes a test with a unit, a primary metric, a baseline, a minimum detectable effect (MDE), a per-arm sample size and a decision rule.
-# Sizes use the **observed** variance of this data (two-sided alpha 0.05, power 0.8, equal arms). Dollar sizing is illustrative: label it so, state the basis (last 12 full months) and never present it as a forecast.
-#
-# Add here when the dataset has them: marketing funnel (CTR, click-to-conversion with Wilson CIs; cost per conversion with bootstrap CI; incrementality holdout) and inventory
-# (damage / stock-out rate by category with chi-square; received vs sold). Close with "Analyses considered and rejected" (what was tried and why it is not shown).
+# ## C. Pilot sizing (illustrative: market data is required before quoting a real size)
+# The brief's test: randomise comparable markets (geos) to the current mix or the revised mix (TikTok → Google) at equal budgets, primary metric
+# = paid revenue per market per week. Markets per arm depend on how much revenue varies between markets (coefficient of variation, CV),
+# which this dataset does not contain. The grid shows the range; the weekly CV of total paid revenue here is a floor, not an estimate.
+# Two-sided alpha 0.05, power 0.8, equal arms. Decision rule: expand only if the revenue-lift interval clears zero and CAC stays within the agreed limit.
 # %%
-months = monthly(d)
-ltm = months.iloc[-12:].sum() if len(months) >= 12 else months.sum() * 12 / len(months)
-aov, sd = float(d.value.mean()), float(d.value.std())
-p0 = float(d.outcome.mean())
-tab = pd.DataFrame([
-    ("Reduce the outcome rate by 3 points", f"proportion, baseline {p0:.1%}", n_prop(p0 - .03, .03)),
-    ("Reduce the outcome rate by 5 points", f"proportion, baseline {p0:.1%}", n_prop(p0 - .05, .05)),
-    ("Lift value per row by 5%", f"mean, SD {sd:,.0f}", n_mean(sd, .05 * aov)),
-    ("Lift value per row by 10%", f"mean, SD {sd:,.0f}", n_mean(sd, .10 * aov)),
-], columns=["Detect", "Basis", "Rows (or customers) per arm"])
-display(tab)
-rows_per_day = len(d) / ((d.date.max() - d.date.min()).days + 1)
-print(f"{rows_per_day:.1f} rows a day -> the 5-point test needs about {2 * tab.iloc[1, 2] / rows_per_day:.0f} days of traffic if every row can be randomised")
-fig, ax = new_fig(h=3.4, left=0.3)
-bar_h(ax, list(tab["Detect"]), tab.iloc[:, 2].values, fmt=lambda v: f"{v:,.0f} per arm", highlight=[])
-headline(fig, f"A {tab.iloc[1, 0].split(' by ')[1]} change in the outcome rate needs {tab.iloc[1, 2]:,} rows per arm; a 5% lift in value needs {tab.iloc[2, 2]:,}",
-         "Per-arm sample size, two-sided alpha 0.05, power 0.8, observed baseline and variance. Smaller effects need many times more")
-footnote(fig, f"Source: clean fact table; last 12 full months = {money(ltm)} (illustrative sizing basis). Sample sizes are for randomised arms; observational data cannot replace the test.")
-print(save(fig, "ds/test_sample_sizes"))
+wk = complete_weeks(d[d.channel.isin(PAID)]).groupby("week_start").revenue.sum()
+cv_floor = float(wk.pct_change().dropna().std())
+CVS, MDES = [0.10, 0.20, 0.30, 0.50], [0.05, 0.10, 0.15]
+grid_ = pd.DataFrame([[n_mean(cv, mde) for mde in MDES] for cv in CVS], index=[f"CV {cv:.0%}" for cv in CVS], columns=[f"lift {m:.0%}" for m in MDES])
+display(grid_)
+print(f"week-to-week CV of paid revenue (floor): {cv_floor:.1%}")
+fig, ax = new_fig(h=3.2, left=0.1)
+heat(ax, grid_, fmt="{:,.0f}", cmap=SEQ_LIGHT, xlabels=list(grid_.columns), ylabels=list(grid_.index), cbar_label="markets per arm")
+headline(fig, f"Detecting a 10% revenue lift needs {grid_.loc['CV 20%', 'lift 10%']} markets per arm at 20% between-market variation; {grid_.loc['CV 50%', 'lift 10%']} at 50%",
+         "Markets per arm for a two-arm geo pilot, by between-market variation (rows) and minimum lift to detect (columns)")
+footnote(fig, f"Illustrative: this dataset has no markets. Week-to-week variation of paid revenue here is {cv_floor:.0%}, a floor for real between-market variation. "
+              "Add weeks of pre-period per market (CUPED) to cut these numbers.")
+print(save(fig, "ds/05_pilot_sizes"))
+# %% [markdown]
+# ## D. Analyses considered and rejected
+# | Considered | Why it is not shown |
+# |---|---|
+# | Marketing-mix model (adstock, saturation curves) | Returns are constant by construction; a fitted saturation curve would invent diminishing returns the generator does not have. |
+# | Multi-touch attribution | One row per campaign-day, no user paths. |
+# | Cohort retention and RFM | No customer ids; new customers are counts only. |
+# | Profit ROI as the headline | COGS is a per-campaign generator setting (43–67% of revenue) and the brief rules out profit claims; the gross-margin check below is robustness only. |
+# | Forward revenue forecast | The growth path is a generator setting (notebook 03 is a backtest only). |
+# | Weekday effects as an action | Weekend index 1.03×, p = 0.15 (notebook 02): no effect worth scheduling around. |
+# | Causal lift from H1 vs H2 | Observational and simulated; the before/after change mixes spend growth with conversion settings. |
+# %% [markdown]
+# ### Robustness: does gross margin change the ranking?
+# Gross-margin return = (revenue − COGS) ÷ spend. Not a profit ROI (no overheads, no returns cost); only a check that the TikTok → Google ordering survives margin.
+# %%
+gm = d[d.channel.isin(PAID)].groupby("channel")[["spend", "revenue", "cogs"]].sum()
+gm["ROAS"] = gm.revenue / gm.spend
+gm["COGS share"] = gm.cogs / gm.revenue
+gm["gross-margin return"] = (gm.revenue - gm.cogs) / gm.spend
+display(gm[["ROAS", "COGS share", "gross-margin return"]].round(3))
+assert list(gm.sort_values("ROAS").index) == list(gm.sort_values("gross-margin return").index), "margin changes the ranking"
+print("ranking unchanged by margin; TikTok's COGS share is the highest, so margin widens the TikTok gap")
