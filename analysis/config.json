@@ -1,0 +1,21 @@
+{
+  "project": "MyProject",
+  "data_dir": "../data/clean",
+  "docs_dir": "../docs",
+  "fact_table": "fact_orders",
+  "joins": [],
+  "pii": ["customer_name", "email", "phone", "address"],
+  "columns": {"id": "order_id", "date": "order_date", "customer": "customer_id", "value": "order_value", "category": "category", "outcome": "poor_outcome", "hour": null},
+  "derived": {},
+  "drivers": ["category"],
+  "numeric": ["order_value"],
+  "driver_numeric": [],
+  "outcome_label": "poor outcome",
+  "outcome_parts": [],
+  "value_label": "Revenue",
+  "currency": "",
+  "brand": "#1F5FA8",
+  "accent": "#F2A900",
+  "sequential": "YlGnBu",
+  "reference": {}
+}

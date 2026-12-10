@@ -10,3 +10,9 @@
 - Prompt archived: prompts/done/2026-12-10_chatgpt_brief.md. Claude wrote docs/PLAN.md; EGM next.
 - 2026-12-10 07:53 UTC Divit picked dataset #1 (elfakb campaigns_daily.csv, MIT, pinned commit ad40547). Next: download to data/raw/, EGM on PLAN.md.
 - 2026-12-10 09:09 UTC Claude: downloaded campaigns_daily.csv (385,143 B, SHA-256 5a05b838...); 4,745 rows, 0 nulls, grain + funnel checks pass (data/SOURCE.md). Waiting on EGM.
+
+## 2026-12-10 09:25 UTC Claude (for Divit)
+- EGM review run (11 reviewers, 5 stages): docs/review/egm_PLAN.md + docs/review/egm/*; PLAN.md revised, every Blocker/Major fixed or declined.
+- Phase 0: feature line in tools_and_trends.md; kit (toolkit 1.5.0 + Blinkit templates + check_text_lengths); .venv.
+- Phase 1 audit (_build/audit.py → docs/audit.md): checks pass; TRY; generator sets ROAS; 7/13 campaigns new_customers = conversions.
+- Phase 2 R1 (_build/prepare.py, reconcile.py → docs/reconciliation.md): 360 totals equal, 42 KPIs agree. Stopped for review.
