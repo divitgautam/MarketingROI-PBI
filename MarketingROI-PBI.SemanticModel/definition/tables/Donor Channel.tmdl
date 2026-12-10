@@ -1,0 +1,28 @@
+/// Paid channel that gives up budget in the illustrative shift (disconnected: a slicer, not a filter).
+table 'Donor Channel'
+	lineageTag: 98f20375-d6dc-4dc0-aae6-e3979fc89627
+
+	/// Paid channel that gives up budget.
+	column Donor
+		dataType: string
+		sortByColumn: 'Donor Sort'
+		lineageTag: df2a165c-4e86-4bf7-ad30-2d8d6b139c66
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Donor]
+
+	/// Sort order for Donor.
+	column 'Donor Sort'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 36e3fbcb-37b7-484f-a9de-c7b682881ed0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Donor Sort]
+
+	partition 'Donor Channel' = calculated
+		mode: import
+		source = DATATABLE ( "Donor", STRING, "Donor Sort", INTEGER, { ( "Google", 1 ), ( "Meta", 2 ), ( "TikTok", 3 ) } )
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}

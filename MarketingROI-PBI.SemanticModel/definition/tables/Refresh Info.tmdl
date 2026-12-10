@@ -1,0 +1,20 @@
+/// When the model was last refreshed (calculated at refresh time), for the report footer.
+table 'Refresh Info'
+	isHidden
+	lineageTag: b047c4af-c0a8-4359-bbd2-6403a22aef8e
+
+	column Refreshed
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 3ba852a1-676a-48fd-8979-be9eb3f31392
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Refreshed]
+
+	partition 'Refresh Info' = calculated
+		mode: import
+		source = ROW ( "Refreshed", NOW () )
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}

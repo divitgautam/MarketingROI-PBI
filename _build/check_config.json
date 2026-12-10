@@ -1,0 +1,18 @@
+{
+ "title_chars": {
+  "Title Overview": 75,
+  "Title Channels": 75,
+  "Title Campaigns": 75,
+  "Title Budget Shift": 85,
+  "So What Trend": 150,
+  "So What ROAS": 150,
+  "So What Shares": 150,
+  "So What Campaigns": 90,
+  "So What Shift": 160
+ },
+ "delta_chars": {
+  "Δ Paid ROAS": 30,
+  "Δ Paid Spend": 30,
+  "Δ Paid Revenue": 30
+ }
+}

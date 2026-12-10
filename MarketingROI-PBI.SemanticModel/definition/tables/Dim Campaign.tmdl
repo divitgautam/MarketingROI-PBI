@@ -1,0 +1,76 @@
+/// One row per campaign (13). Channel, objective and the paid flag live here; every channel field in the report comes from this table. Source: data/clean/dim_campaign.csv.
+table 'Dim Campaign'
+	lineageTag: ec8baef4-b6c0-4824-b250-9a7423e43e61
+
+	/// Campaign key, e.g. MT03.
+	column 'Campaign Id'
+		dataType: string
+		isKey
+		lineageTag: 2494fde9-bf7f-47ef-b9c4-2ead8a01833e
+		summarizeBy: none
+		sourceColumn: Campaign Id
+
+		annotation SummarizationSetBy = User
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["ISAVAILABLEINMDX_FALSE_NONATTRIBUTE_COLUMNS"]}
+
+	/// Campaign name, e.g. Search - Brand.
+	column 'Campaign Name'
+		dataType: string
+		lineageTag: 3f8204b9-aa41-4c23-a1ff-4bd0d3c79186
+		summarizeBy: none
+		sourceColumn: Campaign Name
+
+		annotation SummarizationSetBy = User
+
+	/// Google, Meta, TikTok (paid), Email (owned, has spend) or Organic (no spend).
+	column Channel
+		dataType: string
+		sortByColumn: 'Channel Sort'
+		lineageTag: 04c33225-2296-4e1a-888f-d61107ea05fb
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = User
+
+	/// Acquisition, Retargeting, Retention or Organic.
+	column Objective
+		dataType: string
+		lineageTag: 5731663a-655b-408a-b6b2-47915a6828b3
+		summarizeBy: none
+		sourceColumn: Objective
+
+		annotation SummarizationSetBy = User
+
+	/// TRUE for Google, Meta and TikTok: the peer set for shares and blended ROAS.
+	column 'Is Paid'
+		dataType: boolean
+		lineageTag: c137729c-5e36-4a21-8325-b5ae017dab7b
+		summarizeBy: none
+		sourceColumn: Is Paid
+
+		annotation SummarizationSetBy = User
+
+	/// Sort order for Channel (Google, Meta, TikTok, Email, Organic).
+	column 'Channel Sort'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 51faf1d3-e15e-4495-b37d-f49c1c2f6ccf
+		summarizeBy: none
+		sourceColumn: Channel Sort
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dim Campaign' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "\" & SourceFolder & "\dim_campaign.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"campaign_id", "campaign_name", "channel", "objective", "is_paid", "channel_sort"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"campaign_id", type text}, {"campaign_name", type text}, {"channel", type text}, {"objective", type text}, {"is_paid", type logical}, {"channel_sort", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"campaign_id", "Campaign Id"}, {"campaign_name", "Campaign Name"}, {"channel", "Channel"}, {"objective", "Objective"}, {"is_paid", "Is Paid"}, {"channel_sort", "Channel Sort"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

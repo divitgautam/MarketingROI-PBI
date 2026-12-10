@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "channels",
+  "displayName": "2 Channels",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F9'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "bar_roas",
+      "target": "hdr_title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_roas",
+      "target": "slc_date",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_roas",
+      "target": "sw_roas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_roas",
+      "target": "bar_share",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_roas",
+      "target": "sw_shares",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_share",
+      "target": "hdr_title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_share",
+      "target": "slc_date",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_share",
+      "target": "bar_roas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_share",
+      "target": "sw_roas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_share",
+      "target": "sw_shares",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -19,3 +19,4 @@
 
 - 2026-12-10 17:29 UTC Claude: fetched elfakb MIT LICENSE (ad40547) to data/LICENSE_source.txt with Divit's OK; .gitignore exception; SOURCE.md notes the placeholder copyright. Not pushed.
 - 2026-12-10 17:42 UTC Claude: Phase 2 notebooks 00-02 built from _cells and executed (config.json, data_io composite key + 42-KPI headline_numbers, 05b removed, jinja2 added); 7 charts in docs/eda; next Phase 4 in a fresh session. Not pushed.
+- 2026-12-10 17:51 UTC Claude: Phase 4 build: specs rewritten for campaign data (Dim Campaign/Dim Date, donor/recipient/what-if tables, prior period = whole months back), 4 pages with title + So What measures (caps checked vs widths), reconcile_dax.py + text-length cases; preflight PASSED. Not opened in Desktop yet. Not pushed.

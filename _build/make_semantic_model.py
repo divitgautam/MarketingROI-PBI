@@ -1,17 +1,16 @@
-"""Writes the BlinkitSales-PBI PBIP skeleton and semantic model (TMDL).
+"""Writes the MarketingROI-PBI PBIP skeleton and semantic model (TMDL).
 Run with Power BI Desktop CLOSED on this project:  python _build/make_semantic_model.py
-Definitions mirror docs/reconciliation.md exactly (revenue = SUM(order_total); line value only for category mix).
-Tables and columns are declared in tables_spec.py; measures in measures_spec.py."""
+Definitions mirror _build/reconcile.py (docs/reconciliation.md). Tables and columns: tables_spec.py; measures: measures_spec.py."""
 import json
 import re
 import uuid
 from pathlib import Path
 
-from tables_spec import SPEC, CALC, KEYS, CATEGORY, REL_FROM, RELS, SORT_BY
+from tables_spec import SPEC, CALC, KEYS, CATEGORY, RELS, SORT_BY, DISCONNECTED
 from measures_spec import MEASURES
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "BlinkitSales-PBI"
+NAME = "MarketingROI-PBI"
 RPT, SM = ROOT / f"{NAME}.Report", ROOT / f"{NAME}.SemanticModel"
 DEFN = SM / "definition"
 T = "\t"
@@ -69,17 +68,17 @@ w(SM / "definition.pbism", json.dumps({"version": "4.2", "settings": {}}, indent
 if not (SM / ".platform").exists():
     w(SM / ".platform", platform("SemanticModel"))
 w(DEFN / "database.tmdl", "database\n\tcompatibilityLevel: 1606\n\n")
-if not (DEFN / "cultures" / "en-IN.tmdl").exists():   # keep Desktop's linguistic metadata once it has written it
-    w(DEFN / "cultures" / "en-IN.tmdl", "cultureInfo en-IN\n")
+if not (DEFN / "cultures" / "en-US.tmdl").exists():   # keep Desktop's linguistic metadata once it has written it
+    w(DEFN / "cultures" / "en-US.tmdl", "cultureInfo en-US\n")
 FACTS_DIMS = list(SPEC)
-TABLES = FACTS_DIMS + ["Date", "_Measures", "Refresh Info"]
+TABLES = FACTS_DIMS + ["Dim Date"] + [d[0] for d in DISCONNECTED] + ["_Measures", "Refresh Info"]
 w(DEFN / "model.tmdl",
-  "model Model\n\tculture: en-IN\n\tdefaultPowerBIDataSourceVersion: powerBI_V3\n\tsourceQueryCulture: en-IN\n"
+  "model Model\n\tculture: en-US\n\tdefaultPowerBIDataSourceVersion: powerBI_V3\n\tsourceQueryCulture: en-US\n"
   "\tdataAccessOptions\n\t\tlegacyRedirects\n\t\treturnErrorValuesAsNull\n\n"
   "annotation __PBI_TimeIntelligenceEnabled = 0\n\n"
   'annotation PBI_QueryOrder = ["ProjectFolder","SourceFolder"' + "".join(f',"{t}"' for t in FACTS_DIMS) + "]\n\n"
   'annotation PBI_ProTooling = ["DevMode"]\n\n'
-  + "".join(f"ref table {q(t)}\n" for t in TABLES) + "\nref cultureInfo en-IN\n")
+  + "".join(f"ref table {q(t)}\n" for t in TABLES) + "\nref cultureInfo en-US\n")
 
 
 def param(name, value, desc):
@@ -109,14 +108,10 @@ def column(name, dtype, fmt, hidden, desc, key=False, category=None, mdx_off=Fal
 
 
 # per-measure BPA exceptions: the heat map needs the same value with a format string that has no unit text
-MEASURE_IGNORE = {"Line Value ₹ L Plain": ["AVOID_DUPLICATE_MEASURES"], "Line Value ₹ L": ["AVOID_DUPLICATE_MEASURES"]}
+MEASURE_IGNORE = {}
 
 # per-column BPA exceptions, with the reason
-COL_IGNORE = {
-    ("fact_orders", "Rating"): ["HIDE_FACT_TABLE_COLUMNS"],                     # 1-5 stars is also the category axis (Experience page)
-    ("dim_product", "Product Id"): ["ISAVAILABLEINMDX_FALSE_NONATTRIBUTE_COLUMNS"],   # dimension key (isKey): stays in MDX,
-    ("dim_customer", "Customer Id"): ["ISAVAILABLEINMDX_FALSE_NONATTRIBUTE_COLUMNS"],  # like the Airline airport keys
-}
+COL_IGNORE = {("Dim Campaign", "Campaign Id"): ["ISAVAILABLEINMDX_FALSE_NONATTRIBUTE_COLUMNS"]}   # dimension key (isKey) stays in MDX
 
 
 def calc_column(name, dtype, expr, fmt, hidden, sort_by, desc, mdx_off=False):
@@ -129,18 +124,18 @@ def calc_column(name, dtype, expr, fmt, hidden, sort_by, desc, mdx_off=False):
     return s
 
 
-for t, (tdesc, cols) in SPEC.items():
+for t, (csv, tdesc, cols) in SPEC.items():
     src_names = ", ".join(f'"{c[0]}"' for c in cols)
     types = ", ".join('{"%s", %s}' % (c[0], MT[c[2]]) for c in cols)
     ren = ", ".join('{"%s", "%s"}' % (c[0], c[1]) for c in cols)
     m = ("let\n"
-         f'    Source = Csv.Document(File.Contents(ProjectFolder & "\\" & SourceFolder & "\\{t}.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),\n'
+         f'    Source = Csv.Document(File.Contents(ProjectFolder & "\\" & SourceFolder & "\\{csv}.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),\n'
          "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),\n"
          f"    Selected = Table.SelectColumns(Promoted, {{{src_names}}}),\n"
          f'    Typed = Table.TransformColumnTypes(Selected, {{{types}}}, "en-US"),\n'
          f"    Renamed = Table.RenameColumns(Typed, {{{ren}}})\n"
          "in\n    Renamed")
-    s = f"/// {tdesc}\ntable {t}\n{T}{lt()}\n\n"
+    s = f"/// {tdesc}\ntable {q(t)}\n{T}{lt()}\n\n"
     for src, nm, dt, fmt, hid, desc in cols:
         # hidden, not a dimension key, not a sort-by target: off in MDX (fact-side relationship columns too, as in
         # AirlineDataAnalysis-PBI, where Desktop accepts it; BPA ISAVAILABLEINMDX_FALSE_NONATTRIBUTE_COLUMNS)
@@ -149,39 +144,42 @@ for t, (tdesc, cols) in SPEC.items():
                     sort_by=SORT_BY.get((t, nm)), ignore=COL_IGNORE.get((t, nm)))
     for nm, dt, expr, fmt, hid, sb, desc in CALC.get(t, []):
         s += calc_column(nm, dt, expr, fmt, hid, sb, desc, mdx_off=hid and nm not in {c[5] for c in CALC[t]} and nm not in SORT_BY.values())
-    s += f"{T}partition {t} = m\n{T * 2}mode: import\n{T * 2}source =\n{ind(m, 4)}\n\n{T}annotation PBI_ResultType = Table\n"
-    # table names keep the fact_/dim_ convention the project spec asks for (lowercase): documented BPA exception
-    s += "\n" + IGNORE(["ENSURE_TABLES_HAVE_RELATIONSHIPS"] if t in ("Forecast", "Levers") else ["FIRST_LETTER_OF_OBJECTS_MUST_BE_CAPITALIZED"])
+    s += f"{T}partition {q(t)} = m\n{T * 2}mode: import\n{T * 2}source =\n{ind(m, 4)}\n\n{T}annotation PBI_ResultType = Table\n"
     w(DEFN / "tables" / f"{t}.tmdl", s)
 
-# ---------------------------------------------------------------- Date (calculated: whole months over orders, marketing and inventory)
-date_dax = ('VAR lo = MIN ( MIN ( MIN ( fact_orders[Order Date] ), MIN ( fact_marketing[Campaign Date] ) ), MIN ( fact_inventory[Month Start] ) ) '
-            'VAR hi = MAX ( MAX ( MAX ( fact_orders[Order Date] ), MAX ( fact_marketing[Campaign Date] ) ), MAX ( fact_inventory[Month Start] ) ) '
-            'VAR firstMonth = DATE ( YEAR ( MIN ( fact_orders[Order Date] ) ), MONTH ( MIN ( fact_orders[Order Date] ) ), 1 ) '
-            'VAR lastMonth = DATE ( YEAR ( MAX ( fact_orders[Order Date] ) ), MONTH ( MAX ( fact_orders[Order Date] ) ), 1 ) '
-            'RETURN ADDCOLUMNS ( CALENDAR ( DATE ( YEAR ( lo ), MONTH ( lo ), 1 ), EOMONTH ( hi, 0 ) ), '
-            '"Year", YEAR ( [Date] ), "Quarter", "Q" & QUARTER ( [Date] ), "Month No", MONTH ( [Date] ), '
+# ---------------------------------------------------------------- Dim Date (calculated: every day of the data's year, marked as the date table)
+date_dax = ("VAR lo = MIN ( 'Fact Campaign Day'[Date] ) VAR hi = MAX ( 'Fact Campaign Day'[Date] ) "
+            "RETURN ADDCOLUMNS ( CALENDAR ( DATE ( YEAR ( lo ), 1, 1 ), DATE ( YEAR ( hi ), 12, 31 ) ), "
+            '"Year", YEAR ( [Date] ), "Half", IF ( MONTH ( [Date] ) <= 6, "H1", "H2" ), "Quarter", "Q" & QUARTER ( [Date] ), "Month No", MONTH ( [Date] ), '
             '"Month", FORMAT ( [Date], "MMM", "en-US" ), "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ), '
-            '"Year Month", FORMAT ( [Date], "MMM yy", "en-US" ), "Year Month Key", YEAR ( [Date] ) * 100 + MONTH ( [Date] ), '
-            '"Weekday No", WEEKDAY ( [Date], 2 ), "Weekday", FORMAT ( [Date], "ddd", "en-US" ), '
-            '"Is Full Month", NOT ( DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ) = firstMonth || DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ) = lastMonth ) )')
+            '"Weekday No", WEEKDAY ( [Date], 2 ), "Weekday", FORMAT ( [Date], "ddd", "en-US" ) )')
 dcols = [("Date", "dateTime", "dd-mmm-yyyy", None, "Calendar date (key)."), ("Year", "int64", "0", None, "Calendar year."),
-         ("Quarter", "string", None, None, "Calendar quarter, Q1-Q4."), ("Month No", "int64", "0", None, "Month number, 1-12 (sorts Month)."),
-         ("Month", "string", None, "Month No", "Month name, e.g. Jan."), ("Month Start", "dateTime", "mmm yyyy", None, "First day of the month."),
-         ("Year Month", "string", None, "Year Month Key", "Month label, e.g. Mar 24."), ("Year Month Key", "int64", "0", None, "yyyymm number (sorts Year Month)."),
-         ("Weekday No", "int64", "0", None, "Weekday number, Monday = 1 (sorts Weekday)."), ("Weekday", "string", None, "Weekday No", "Weekday name, e.g. Mon."),
-         ("Is Full Month", "boolean", None, None, "FALSE for the first and last month of the order data (Mar 2023 and Nov 2024), which are partial; exclude them from trends and YoY.")]
-ds = (f"/// Calendar of whole months from Mar 2023 to Nov 2024, shared by orders, marketing and inventory; marked as the date table.\n"
-      f"table Date\n{T}{lt()}\n{T}dataCategory: Time\n\n")
+         ("Half", "string", None, None, "H1 (Jan-Jun) or H2 (Jul-Dec)."), ("Quarter", "string", None, None, "Calendar quarter, Q1-Q4."),
+         ("Month No", "int64", "0", None, "Month number, 1-12 (sorts Month)."), ("Month", "string", None, "Month No", "Month name, e.g. Jan."),
+         ("Month Start", "dateTime", "mmm yyyy", None, "First day of the month (monthly axis)."),
+         ("Weekday No", "int64", "0", None, "Weekday number, Monday = 1 (sorts Weekday)."), ("Weekday", "string", None, "Weekday No", "Weekday name, e.g. Mon.")]
+ds = f"/// Calendar of every day of 2025 (the data's year); marked as the date table. Prior-period comparisons use it.\ntable 'Dim Date'\n{T}{lt()}\n{T}dataCategory: Time\n\n"
 for n, d, f, sb, desc in dcols:
-    s = f"{T}/// {desc}\n{T}column {q(n)}\n{T * 2}dataType: {d}\n"
-    if n == "Date": s += f"{T * 2}isKey\n"
-    if f: s += f"{T * 2}formatString: {f}\n"
-    if sb: s += f"{T * 2}sortByColumn: {q(sb)}\n"
-    s += f"{T * 2}{lt()}\n{T * 2}summarizeBy: none\n{T * 2}isNameInferred\n{T * 2}sourceColumn: [{n}]\n\n"
-    ds += s
-ds += f"{T}partition Date = calculated\n{T * 2}mode: import\n{T * 2}source = {date_dax}\n"
-w(DEFN / "tables" / "Date.tmdl", ds)
+    s_ = f"{T}/// {desc}\n{T}column {q(n)}\n{T * 2}dataType: {d}\n"
+    if n == "Date": s_ += f"{T * 2}isKey\n"
+    if f: s_ += f"{T * 2}formatString: {f}\n"
+    if sb: s_ += f"{T * 2}sortByColumn: {q(sb)}\n"
+    s_ += f"{T * 2}{lt()}\n{T * 2}summarizeBy: none\n{T * 2}isNameInferred\n{T * 2}sourceColumn: [{n}]\n\n"
+    ds += s_
+ds += f"{T}partition 'Dim Date' = calculated\n{T * 2}mode: import\n{T * 2}source = {date_dax}\n"
+w(DEFN / "tables" / "Dim Date.tmdl", ds)
+
+# ---------------------------------------------------------------- disconnected slicer tables (Budget shift page)
+for t, tdesc, dax, cols in DISCONNECTED:
+    s_ = f"/// {tdesc}\ntable {q(t)}\n{T}{lt()}\n\n"
+    for n, d, f, sb, desc in cols:
+        s_ += f"{T}/// {desc}\n{T}column {q(n)}\n{T * 2}dataType: {d}\n"
+        if f: s_ += f"{T * 2}formatString: {f}\n"
+        if sb: s_ += f"{T * 2}sortByColumn: {q(sb)}\n"
+        if n.endswith(" Sort"): s_ += f"{T * 2}isHidden\n"
+        s_ += f"{T * 2}{lt()}\n{T * 2}summarizeBy: none\n{T * 2}isNameInferred\n{T * 2}sourceColumn: [{n}]\n\n"
+    s_ += f"{T}partition {q(t)} = calculated\n{T * 2}mode: import\n{T * 2}source = {dax}\n\n" + IGNORE(["ENSURE_TABLES_HAVE_RELATIONSHIPS"])
+    w(DEFN / "tables" / f"{t}.tmdl", s_)
 
 # ---------------------------------------------------------------- Measures table
 ms = f"/// Central home for report measures (no data).\ntable _Measures\n{T}{lt()}\n\n"

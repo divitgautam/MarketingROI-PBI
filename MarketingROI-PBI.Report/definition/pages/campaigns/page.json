@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "campaigns",
+  "displayName": "3 Campaigns",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F9'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "scatter_cpa",
+      "target": "hdr_title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter_cpa",
+      "target": "slc_date",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter_cpa",
+      "target": "sw_campaigns",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter_cpa",
+      "target": "tbl_campaigns",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tbl_campaigns",
+      "target": "hdr_title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tbl_campaigns",
+      "target": "slc_date",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tbl_campaigns",
+      "target": "scatter_cpa",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tbl_campaigns",
+      "target": "sw_campaigns",
+      "type": "NoFilter"
+    }
+  ]
+}

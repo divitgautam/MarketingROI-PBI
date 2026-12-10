@@ -1,0 +1,124 @@
+/// One row per campaign and day (13 campaigns x 365 days of 2025 = 4,745 rows). Amounts in TRY. Synthetic: the generator backs spend out of orders, so ROAS, CPA and CAC are its settings. Source: data/clean/fact_campaign_day.csv.
+table 'Fact Campaign Day'
+	lineageTag: 76e160d0-e94e-40c4-aee9-6de3eb6dd9b8
+
+	/// Calendar date. Foreign key to Dim Date.
+	column Date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: ca69a00a-a08c-4eb7-afad-2156955c9f37
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	/// Foreign key to Dim Campaign.
+	column 'Campaign Id'
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: f441a78b-12b4-4505-94ec-83a1503a18b3
+		summarizeBy: none
+		sourceColumn: Campaign Id
+
+		annotation SummarizationSetBy = User
+
+	/// Media spend in TRY (0 for Organic). Source of Spend.
+	column Spend
+		dataType: decimal
+		formatString: #,##0.00
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 2296a684-7061-489f-b806-4e2c63609323
+		summarizeBy: none
+		sourceColumn: Spend
+
+		annotation SummarizationSetBy = User
+
+	/// Impressions served. Source of Impressions.
+	column Impressions
+		dataType: int64
+		formatString: #,##0
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 2a8d85d6-8249-4c2f-ac55-a061733b8832
+		summarizeBy: none
+		sourceColumn: Impressions
+
+		annotation SummarizationSetBy = User
+
+	/// Clicks (generated from orders). Source of Clicks.
+	column Clicks
+		dataType: int64
+		formatString: #,##0
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: d4245dde-a4a8-47e6-898c-3b7881964af0
+		summarizeBy: none
+		sourceColumn: Clicks
+
+		annotation SummarizationSetBy = User
+
+	/// Leads. Source of Leads.
+	column Leads
+		dataType: int64
+		formatString: #,##0
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: bb502c38-fc6a-494d-a052-ccfe779c3fe0
+		summarizeBy: none
+		sourceColumn: Leads
+
+		annotation SummarizationSetBy = User
+
+	/// Orders (the source calls them conversions). Source of Orders.
+	column Orders
+		dataType: int64
+		formatString: #,##0
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: e50f9fb5-731f-4d68-8828-15355887b876
+		summarizeBy: none
+		sourceColumn: Orders
+
+		annotation SummarizationSetBy = User
+
+	/// First-time customers. Equals Orders on every row for 7 of 13 campaigns (generator artefact).
+	column 'New Customers'
+		dataType: int64
+		formatString: #,##0
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 2cd2e087-f5db-44c8-a5a2-c1ea580bb1ba
+		summarizeBy: none
+		sourceColumn: New Customers
+
+		annotation SummarizationSetBy = User
+
+	/// Revenue in TRY after returns. Source of Revenue.
+	column Revenue
+		dataType: decimal
+		formatString: #,##0.00
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: e89482c2-d239-4bf3-9086-5e1ccff2754f
+		summarizeBy: none
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = User
+
+	partition 'Fact Campaign Day' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "\" & SourceFolder & "\fact_campaign_day.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"date", "campaign_id", "spend", "impressions", "clicks", "leads", "conversions", "new_customers", "revenue"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"date", type date}, {"campaign_id", type text}, {"spend", Currency.Type}, {"impressions", Int64.Type}, {"clicks", Int64.Type}, {"leads", Int64.Type}, {"conversions", Int64.Type}, {"new_customers", Int64.Type}, {"revenue", Currency.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"date", "Date"}, {"campaign_id", "Campaign Id"}, {"spend", "Spend"}, {"impressions", "Impressions"}, {"clicks", "Clicks"}, {"leads", "Leads"}, {"conversions", "Orders"}, {"new_customers", "New Customers"}, {"revenue", "Revenue"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

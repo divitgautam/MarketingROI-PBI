@@ -1,0 +1,166 @@
+{
+  "name": "CampaignLedger",
+  "dataColors": [
+    "#1F4E79",
+    "#D55E00",
+    "#14304D",
+    "#B2182B",
+    "#5E6B73",
+    "#2166AC",
+    "#0072B2",
+    "#E69F00",
+    "#009E73",
+    "#CC79A7",
+    "#7F7F7F"
+  ],
+  "foreground": "#13202E",
+  "foregroundNeutralSecondary": "#4E5B6B",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F6F9",
+  "tableAccent": "#1F4E79",
+  "good": "#2166AC",
+  "neutral": "#D55E00",
+  "bad": "#B2182B",
+  "textClasses": {
+    "title": {
+      "fontFace": "'Segoe UI Semibold', 'Segoe UI', sans-serif",
+      "fontSize": 11,
+      "color": "#13202E"
+    },
+    "label": {
+      "fontFace": "'Segoe UI', sans-serif",
+      "fontSize": 10,
+      "color": "#4E5B6B"
+    },
+    "callout": {
+      "fontFace": "'Segoe UI Semibold', 'Segoe UI', sans-serif",
+      "fontSize": 24,
+      "color": "#14304D"
+    },
+    "header": {
+      "fontFace": "'Segoe UI Semibold', 'Segoe UI', sans-serif",
+      "fontSize": 11,
+      "color": "#13202E"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DDE3EA"
+              }
+            },
+            "radius": 8,
+            "width": 1
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#13202E"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "'Segoe UI Semibold', 'Segoe UI', sans-serif"
+          }
+        ],
+        "padding": [
+          {
+            "top": 8,
+            "bottom": 8,
+            "left": 12,
+            "right": 12
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F6F9"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "lineChartType": "linear"
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [
+          {
+            "backColor": {
+              "solid": {
+                "color": "#14304D"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "fontSize": 10
+          }
+        ],
+        "values": [
+          {
+            "fontSize": 10,
+            "backColorSecondary": {
+              "solid": {
+                "color": "#F2F5F9"
+              }
+            }
+          }
+        ],
+        "subTotals": [
+          {
+            "rowSubtotals": true
+          }
+        ],
+        "total": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#14304D"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

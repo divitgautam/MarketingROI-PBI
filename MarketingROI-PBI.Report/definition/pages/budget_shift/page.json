@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "budget_shift",
+  "displayName": "4 Budget shift",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F9'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "slc_sens",
+      "target": "line_sens",
+      "type": "NoFilter"
+    },
+    {
+      "source": "line_sens",
+      "target": "hdr_title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "line_sens",
+      "target": "slc_donor",
+      "type": "NoFilter"
+    },
+    {
+      "source": "line_sens",
+      "target": "slc_recipient",
+      "type": "NoFilter"
+    },
+    {
+      "source": "line_sens",
+      "target": "slc_amount",
+      "type": "NoFilter"
+    },
+    {
+      "source": "line_sens",
+      "target": "slc_sens",
+      "type": "NoFilter"
+    },
+    {
+      "source": "line_sens",
+      "target": "card_forgone",
+      "type": "NoFilter"
+    },
+    {
+      "source": "line_sens",
+      "target": "card_gained",
+      "type": "NoFilter"
+    },
+    {
+      "source": "line_sens",
+      "target": "card_net",
+      "type": "NoFilter"
+    },
+    {
+      "source": "line_sens",
+      "target": "card_break",
+      "type": "NoFilter"
+    },
+    {
+      "source": "line_sens",
+      "target": "sw_shift",
+      "type": "NoFilter"
+    }
+  ]
+}

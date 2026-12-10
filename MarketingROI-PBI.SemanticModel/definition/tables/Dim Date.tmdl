@@ -1,0 +1,88 @@
+/// Calendar of every day of 2025 (the data's year); marked as the date table. Prior-period comparisons use it.
+table 'Dim Date'
+	lineageTag: 85e1592d-0608-4fd3-9e65-a2ecd67e6bf0
+	dataCategory: Time
+
+	/// Calendar date (key).
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd-mmm-yyyy
+		lineageTag: a9c76b05-8c00-462a-abf8-9b278a117237
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	/// Calendar year.
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: bd7b9f17-c258-4f23-b115-86356ae72ba8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	/// H1 (Jan-Jun) or H2 (Jul-Dec).
+	column Half
+		dataType: string
+		lineageTag: 595605c1-df37-4abe-b352-24be345b2782
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Half]
+
+	/// Calendar quarter, Q1-Q4.
+	column Quarter
+		dataType: string
+		lineageTag: fe960cee-91b3-4212-bd3b-e370bfda8eb2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	/// Month number, 1-12 (sorts Month).
+	column 'Month No'
+		dataType: int64
+		formatString: 0
+		lineageTag: 771b4b17-30e8-490c-ae1b-0ffaf775480d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month No]
+
+	/// Month name, e.g. Jan.
+	column Month
+		dataType: string
+		sortByColumn: 'Month No'
+		lineageTag: d56bcbfd-f3ce-4381-a316-93b7a2a98bf2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+	/// First day of the month (monthly axis).
+	column 'Month Start'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 0b8d23bc-b213-4c83-bf9e-a42a842d4a74
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Start]
+
+	/// Weekday number, Monday = 1 (sorts Weekday).
+	column 'Weekday No'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f10696a-e57d-4cf4-8a14-ee46ae897d30
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday No]
+
+	/// Weekday name, e.g. Mon.
+	column Weekday
+		dataType: string
+		sortByColumn: 'Weekday No'
+		lineageTag: cd6b1740-8f2d-4323-82a7-2f481f65fd1a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+
+	partition 'Dim Date' = calculated
+		mode: import
+		source = VAR lo = MIN ( 'Fact Campaign Day'[Date] ) VAR hi = MAX ( 'Fact Campaign Day'[Date] ) RETURN ADDCOLUMNS ( CALENDAR ( DATE ( YEAR ( lo ), 1, 1 ), DATE ( YEAR ( hi ), 12, 31 ) ), "Year", YEAR ( [Date] ), "Half", IF ( MONTH ( [Date] ) <= 6, "H1", "H2" ), "Quarter", "Q" & QUARTER ( [Date] ), "Month No", MONTH ( [Date] ), "Month", FORMAT ( [Date], "MMM", "en-US" ), "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ), "Weekday No", WEEKDAY ( [Date], 2 ), "Weekday", FORMAT ( [Date], "ddd", "en-US" ) )

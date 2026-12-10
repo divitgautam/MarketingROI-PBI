@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MarketingROI-PBI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fb5a868e-2a4e-4aca-95f6-b6ff3815bc71"
+  }
+}

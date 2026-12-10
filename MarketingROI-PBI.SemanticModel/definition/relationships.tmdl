@@ -1,0 +1,7 @@
+relationship Fact_Date
+	fromColumn: 'Fact Campaign Day'.Date
+	toColumn: 'Dim Date'.Date
+
+relationship Fact_Campaign
+	fromColumn: 'Fact Campaign Day'.'Campaign Id'
+	toColumn: 'Dim Campaign'.'Campaign Id'
