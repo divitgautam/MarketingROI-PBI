@@ -48,8 +48,8 @@
 | H2 headline | Paid ROAS 4.36× on 960.9K TRY spend, up 29.2% on Jan 1–Jun 30 | Paid ROAS 4.36× on 960.9K TRY spend, up 29.2% on Jan 1–Jun 30 | yes |
 | Full year has no prior period | No comparable period | No comparable period | yes |
 | Shift: revenue forgone | 116982.12401600437 | 116982.124016004 | yes |
-| Shift: revenue gained | 232123.50681458056 | 232123.506800000 | yes |
-| Shift: net change | 115141.3827985762 | 115141.382783996 | yes |
+| Shift: revenue gained | 232123.50681458056 | 232123.506814581 | yes |
+| Shift: net change | 115141.3827985762 | 115141.382798576 | yes |
 | Shift: break-even | -0.4960349961046846 | -0.496034996 | yes |
 | Campaigns headline | Meta: cheapest paid orders (142 TRY), dearest new customers (269 TRY) | Meta: cheapest paid orders (142 TRY), dearest new customers (269 TRY) | yes |
 | Shares sentence | Google earns +7.9 pp more revenue share than spend share; TikTok -6.9 pp. Next: test the shift before moving budget. | Google earns +7.9 pp more revenue share than spend share; TikTok -6.9 pp. Next: test the shift before moving budget. | yes |

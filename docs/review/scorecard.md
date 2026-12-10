@@ -1,5 +1,24 @@
 # Scorecard: MarketingROI-PBI · 2026-12-10 · reviewer: Claude (expert rubric v1)
 
+## Round 3 (docs/review/round3.pdf): 9.75 / 10
+
+Evidence: round3.pdf (4 pages, all full-size), `reconcile_dax.py` 51/51, text lengths all within caps, preflight PASSED (BPA 27/27, TE BPA 0 failing, layout check OK).
+
+| # | Criterion | Score | Evidence | Fix to reach 1.0 |
+|---|---|---|---|---|
+| 1 | Purpose and message | 1 | Each headline is the finding, slicer-aware | — |
+| 2 | Data trust and accuracy | 1 | 51/51 live checks against reference_kpis.json and page defaults | — |
+| 3 | KPI design | 1 | Paid ROAS, spend, revenue with prior-period lines | — |
+| 4 | Chart choice and honesty | 1 | Bars from zero; CPA vs CAC scatter; sensitivity subtitle points to the break-even card | — |
+| 5 | Layout and hierarchy | 1 | Same grid on four pages; nothing clipped | — |
+| 6 | Colour and accessibility | 1 | Okabe-Ito channels, RdBu change lines, alt text on all 44 visuals | — |
+| 7 | Declutter, text, formatting | 1 | Table spend in K (437.8), no total row, units in subtitles | — |
+| 8 | Interaction, navigation, devices | 0.75 | Navigator, date slicers and budget pickers with defaults work; no tooltip pages or drill-through; phone layout not checked | Report-page tooltip on the channel bars; check the mobile view |
+| 9 | Insight and action | 1 | P09 sentence with a next step under every chart; the hook is the Campaigns headline | — |
+| 10 | Model and engineering | 1 | Generated model and report, live reconcile and text-length cases, BPA clean | — |
+| | Gates applied | none | | |
+| | **Total** | **9.75 / 10** | Target ≥ 9.5 met in the third (last budgeted) round | |
+
 ## Round 2 (docs/review/round2.pdf): 9.0 / 10
 
 Evidence: round2.pdf (4 pages, all full-size 996 × 576 pt), `reconcile_dax.py` 51/51 (incl. the shares sentence), text lengths all within caps, preflight PASSED.
