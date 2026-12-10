@@ -7,3 +7,4 @@ docs/HANDOFF.md
 .venv/
 __pycache__/
 docs/guide/
+!data/SOURCE.md
