@@ -24,3 +24,4 @@
 - 2026-12-10 18:17 UTC Claude: round 2 = 9.0/10 (51/51 live). Fixed table K format (Spend K measure), sensitivity int column with 0 default, subtitle; preflight PASSED. Round 3 (last) pending.
 - 2026-12-10 18:22 UTC Claude: round 3 = 9.75/10 (51/51 live, text OK). Phase 4 done. Next: notebooks 03-05, then Phase 9 publish. Not pushed.
 - 2026-12-10 18:31 UTC Claude: notebooks 03-05 executed (forecast backtest, Q1-Q5 matched-week bootstrap, bridge, ROAS factors, pilot grid, margin check); docs/data_science_review.md written. Findings: Meta acq ROAS 2.24 < TikTok 2.33; TikTok gross-margin return 0.93. Next: Phase 9 publish. Not pushed.
+- 2026-12-10 18:35 UTC Claude: Phase 9 done locally: README, docs/linkedin_post.md (2,477 chars), approach/key_insights/dashboard images, 19-page guide PDF; toolkit LESSONS + guide_kit fix (a9759f7). Repo still private; nothing posted.

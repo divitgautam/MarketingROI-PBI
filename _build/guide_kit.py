@@ -216,6 +216,11 @@ def render(th: Theme, title, footer, sections, html_path: Path, pdf_path: Path):
     html_path.write_text(doc, encoding="utf-8")
     subprocess.run([EDGE, "--headless", "--disable-gpu", "--no-pdf-header-footer", "--print-to-pdf-no-header",
                     "--virtual-time-budget=8000", f"--print-to-pdf={pdf_path}", html_path.as_uri()], capture_output=True, text=True)
-    if not pdf_path.exists():
+    import time
+    for _ in range(60):                                # Edge can return before it finishes writing the PDF
+        if pdf_path.exists() and pdf_path.stat().st_size:
+            break
+        time.sleep(1)
+    else:
         raise RuntimeError("Edge did not create the PDF")
     print("PDF:", pdf_path, f"{pdf_path.stat().st_size:,} bytes")
