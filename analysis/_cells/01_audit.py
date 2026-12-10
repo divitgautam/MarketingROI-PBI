@@ -1,8 +1,8 @@
 # %% [markdown]
 # # 01 · Data audit in charts
-# One picture per quality problem found in `docs/audit.md`. The standard set: a null / duplicate / orphan matrix, a "does the stored
-# number equal the recomputed one" scatter for every stored ratio, date logic (orders before registration, end before start), and a
-# comparison of any two files that claim to hold the same facts. Every chart ends with the DECISION it caused (footnote).
+# The audit itself is `_build/audit.py` → `docs/audit.md` (raw file, SHA-256 checked). This notebook draws the two audit findings that change
+# how the report may be read, from the clean tables: (1) every must-hold rule and every flag with its count, (2) the generator artefact
+# new_customers = conversions, which makes CPA equal CAC for 7 of 13 campaigns. Each chart ends with the decision it caused.
 # %%
 import sys
 from pathlib import Path
@@ -10,59 +10,61 @@ sys.path.insert(0, str(Path.cwd()))
 from IPython.display import display
 from _setup import *
 from data_io import *
-# %% [markdown]
-# ## 1. Null / duplicate / orphan matrix
-# TODO: set `KEY` (primary key columns per table) and `LINK` (child column -> parent table) for this dataset. Tables not listed use the first column.
-# %%
-R = all_tables()
-KEY = {}                                   # e.g. {"orders": ["order_id"], "order_items": ["order_id", "product_id"]}
-LINK = {}                                  # e.g. {"orders": ("customer_id", "customers")}
-rows = []
-for n, t in R.items():
-    key = KEY.get(n, [t.columns[0]])
-    orphan = 0
-    if n in LINK:
-        col, par = LINK[n]
-        orphan = int((~t[col].isin(R[par][col])).sum())
-    rows.append({"table": n, "rows": len(t), "null cells": int(t.isna().sum().sum()), "duplicate rows": int(t.duplicated().sum()),
-                 "duplicate keys": int(t.duplicated(key).sum()), "orphan child keys": orphan})
-Q = pd.DataFrame(rows).set_index("table")
-display(Q)
-# TODO: assert the numbers you rely on, e.g. assert Q.loc["orders", "duplicate keys"] == 0
-# %%
-fig, ax = new_fig(h=max(3.0, .55 * len(Q) + 1.2), left=0.2)
-issue = Q.drop(columns="rows")
-flag = (issue > 0).astype(int)
-sns.heatmap(flag, ax=ax, cmap=ListedColormap([LTBRAND, ACCENT]), cbar=False, linewidths=2, linecolor="white", vmin=0, vmax=1,
-            annot=issue.map(lambda v: "0" if v == 0 else f"{v:,}"), fmt="", annot_kws={"fontsize": 10, "color": INK})
-ax.set_xlabel(""); ax.set_ylabel(""); ax.tick_params(length=0, labelsize=9); ax.xaxis.tick_top()
-ax.set_yticks(np.arange(len(Q)) + .5, [f"{n}  ({r:,})" for n, r in zip(Q.index, Q.rows)], rotation=0)
-bad = [n for n in Q.index if (issue.loc[n] > 0).any()]
-headline(fig, f"{len(Q) - len(bad)} of {len(Q)} tables are clean; problems sit in: {', '.join(bad[:4]) or 'none'}",
-         "Count of problems per source table (light = none, accent = found). Row count in brackets.")
-footnote(fig, "Source: " + str(DATA.name) + ". TODO: one sentence per problem with the decision it caused (e.g. 'duplicates are summed in the clean layer').")
-print(save(fig, "eda/01_audit_quality_matrix"))
-# %% [markdown]
-# ## 2. Stored vs recomputed numbers
-# TODO: for every ratio or total stored in a source file (ROAS, margin, order total vs item lines) scatter stored against recomputed.
-# Points on the diagonal reconcile; a cloud means the stored field is unusable and the report must recompute it as SUM / SUM.
-# The example compares the fact value with a recomputed value if `config.json -> derived` defines `value_check`; otherwise it uses the value against itself.
-# %%
 d = facts()
-chk = d["value_check"] if "value_check" in d else d["value"]
-match = int(np.isclose(d["value"], chk, atol=0.01).sum())
-fig, ax = new_fig(h=4.6)
-ax.scatter(chk, d["value"], s=7, alpha=.35, color=BRAND, linewidths=0)
-m = max(chk.max(), d["value"].max())
-ax.plot([0, m], [0, m], color=INK, lw=1, ls="--")
-ax.set_xlim(0, m * 1.03); ax.set_ylim(0, m * 1.03); ax.set_xlabel("Recomputed value"); ax.set_ylabel("Stored value"); clean_axes(ax, "both")
-note(ax, .98, .05, f"equal on {match:,} of {len(d):,} rows", transform=ax.transAxes, ha="right", va="bottom", fontsize=9.5,
-     bbox=dict(fc="white", ec=LTGREY, boxstyle="round,pad=.4"))
-headline(fig, f"Stored and recomputed value agree on {match / len(d):.0%} of rows", "Each dot is one row; points on the dashed line reconcile")
-footnote(fig, "Source: fact table. TODO: state the decision (e.g. 'the report recomputes SUM / SUM; the stored ratio is never averaged').")
-print(save(fig, "eda/02_stored_vs_recomputed"))
 # %% [markdown]
-# ## 3. Date logic and 4. file comparison
-# TODO: (3) share of rows whose event date precedes the parent's start date (a histogram of the gap in days, negative in the accent colour);
-# decide which date drives cohorts. (4) For two files with the same facts, bars of the same ratio side by side and a count of repeated keys.
-# Add each as its own chart (`eda/03_...`, `eda/04_...`) with an action title and a decision footnote.
+# ## 1. Rules and flags
+# Must-hold rules stop the build when broken (all 0 here). Flags are true facts about the data that the report has to explain.
+# %%
+must = {
+    "duplicate (date, campaign)": int(d.duplicated(KEY).sum()),
+    "null cells": int(d[cfg["numeric"] + ["cogs"]].isna().sum().sum()),
+    "negative values": int((d[cfg["numeric"] + ["cogs"]] < 0).sum().sum()),
+    "clicks > impressions": int((d.clicks > d.impressions).sum()),
+    "conversions > clicks": int((d.conversions > d.clicks).sum()),
+    "new customers > conversions": int((d.new_customers > d.conversions).sum()),
+    "cogs > revenue": int((d.cogs > d.revenue).sum()),
+    "Organic spend > 0": int(((d.channel == "Organic") & (d.spend > 0)).sum()),
+}
+eq = d.groupby("campaign_id").apply(lambda g: (g.new_customers == g.conversions).all())
+flags = {
+    "orders but zero revenue (all returned)": int(((d.conversions > 0) & (d.revenue == 0)).sum()),
+    "revenue but zero orders": int(((d.conversions == 0) & (d.revenue > 0)).sum()),
+    "Email rows with spend (owned channel)": int(((d.channel == "Email") & (d.spend > 0)).sum()),
+    "Organic rows (channel = objective)": int((d.channel == "Organic").sum()),
+    "rows where new customers = orders": int(d.campaign_id.isin(eq[eq].index).sum()),
+}
+assert not any(must.values()), must
+assert flags["orders but zero revenue (all returned)"] == 81 and eq.sum() == 7 and {"TT01", "TT02"} <= set(eq[eq].index)
+display(pd.Series(must, name="violations").to_frame(), pd.Series(flags, name="rows").to_frame())
+# %%
+fig, ax = new_fig(h=3.4, left=0.3)
+lab, val = list(flags), list(flags.values())
+bar_h(ax, lab, val, color=LTBRAND, highlight=[lab.index("rows where new customers = orders")], fmt=lambda v: f"{v:,} rows")
+headline(fig, f"All {len(must)} must-hold rules pass; the flag that matters is new customers = orders on {eq.sum()} of 13 campaigns",
+         f"Rows per data flag, out of {len(d):,} campaign-days. Each must-hold rule (key, nulls, negatives, funnel order, cogs, Organic spend) has 0 violations")
+footnote(fig, "Source: data/clean/fact_campaign_day.csv. Decisions: zero-revenue order days stay in (real returns, they lower ROAS); Email is shown "
+              "beside the paid channels, never in paid shares; Organic has no spend, so its ROAS is blank and its CPA/CAC are not shown.")
+print(save(fig, "eda/01_audit_rules_flags"))
+# %% [markdown]
+# ## 2. The CPA = CAC artefact
+# CAC / CPA = orders / new customers. It is exactly 1.0 wherever the generator set new customers equal to orders (both TikTok campaigns among them),
+# so cost per order and cost per signup can only differ through the six campaigns credited with repeat orders.
+# %%
+c = d.groupby(["campaign_id", "channel"], as_index=False)[["conversions", "new_customers", "spend"]].sum()
+c["ratio"] = (c.conversions / c.new_customers.where(c.new_customers > 0)).fillna(0)   # EM03: orders, no new customers
+c = c.sort_values(["ratio", "campaign_id"], ascending=[False, True]).reset_index(drop=True)
+fig, ax = new_fig(h=4.6, left=0.12)
+ax.barh(np.arange(len(c)), c.ratio, color=[CH_COL[ch] if r > 1.0001 else LTGREY for ch, r in zip(c.channel, c.ratio)], height=.68)
+none = c.new_customers == 0
+ax.set_yticks(np.arange(len(c)), [f"{i} · {ch}" for i, ch in zip(c.campaign_id, c.channel)]); ax.invert_yaxis()
+for y, (r, z) in enumerate(zip(c.ratio, none)):
+    ax.text(r + .02, y, "no new customers: retention email, all orders are repeats" if z else f"{r:.2f}×" + ("" if r > 1.0001 else "  (= by construction)"), va="center", fontsize=8.5, color=INK)
+ax.axvline(1, color=INK, lw=1, ls="--"); ax.set_xlim(0, c.ratio.max() * 1.3); ax.set_xlabel("Orders per new customer (= CAC / CPA)"); clean_axes(ax, "x")
+pc = c[c.channel.isin(PAID) & (c.ratio > 1.0001)].set_index("campaign_id").ratio
+assert (c.conversions > c.new_customers).sum() == 6 and none.sum() == 1
+assert list(pc.index) == ["MT03", "GG01"]
+headline(fig, f"Only 6 of 13 campaigns get repeat orders, and only two are paid: MT03 (Meta, {pc.MT03:.2f}×) and GG01 (Google, {pc.GG01:.2f}×)",
+         "Orders ÷ new customers by campaign, full year. Grey = exactly 1.0 on every day (generator sets new customers = orders); EM03 has orders but no new customers")
+footnote(fig, "Source: clean fact table. Decision: CPA vs CAC differences are reported as a property of the generator's repeat crediting (MT03 drives Meta's high CAC), "
+              "not as customer behaviour; the 7 grey campaigns are labelled on the Campaigns page and in Q3.")
+print(save(fig, "eda/02_cpa_cac_artefact"))

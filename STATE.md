@@ -1,6 +1,6 @@
-# STATE (overwrite, ≤ 30 lines; read before HANDOFF.md). Updated 2026-12-10 09:25 UTC by Claude.
+# STATE (overwrite, ≤ 30 lines; read before HANDOFF.md). Updated 2026-12-10 (Phase 2 notebooks) by Claude.
 
-**Project / current item:** MarketingROI-PBI (portfolio P02 + P09). EGM done, Phase 0 done, audit and R1 reconciliation done; **stopped for Divit's review**
+**Project / current item:** MarketingROI-PBI (portfolio P02 + P09). EGM, Phase 0, audit, R1 and Phase 2 notebooks (00–02) done; next Phase 4 model/report
 **Writer:** none (idle)
 **Score / gates:** EGM done (docs/review/egm_PLAN.md: every Blocker/Major fixed or declined with a reason); audit must-hold checks pass; R1 passes (360 totals equal at 2 dp, 42 KPIs agree)
 **Toolkit:** powerbi-modelling-mcp v1.5.0 (pbir_kit KIT_VERSION 1.5.0); venv .venv Python 3.13, pandas 3.1.2
@@ -12,7 +12,8 @@
 **Open (owner: task):**
 1. Divit: review PLAN.md (revised), egm_PLAN.md decisions, audit.md, reconciliation.md
 2. Done 2026-12-10: elfakb MIT LICENSE in data/LICENSE_source.txt (copyright line is the placeholder `<Your Name>`; credit elfakb)
-3. Claude (next session): Phase 2 notebooks (config.json, data_io, delete 05b + BOOKS), then Phase 4 model/report
+3. Done 2026-12-10: Phase 2 notebooks 00–02 executed (42 KPIs = reference; 7 charts in docs/eda). Channel colours Okabe-Ito in analysis/config.json (reuse in the Phase 4 theme)
+4. Claude (fresh session): Phase 4 model/report (rewrite Blinkit template files in _build); notebooks 03–05 come after the model (Phases 5–8)
 **Budgets used / left:** export rounds 0/3 · API none
-**Next step:** Divit reviews; then a fresh session for notebooks + model (one phase per session)
+**Next step:** fresh session for Phase 4 (model and report); Divit's review of PLAN/audit/R1 still open
 **Links:** roadmap D:\Wolf\Portfolio\ROADMAP.md · gates D:\Wolf\Wolf-Agent-System\GATES.md#power-bi-project

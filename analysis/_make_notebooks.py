@@ -22,7 +22,7 @@ BOOKS = {
     "02_eda": ["02_eda.py"],
     "03_forecast": ["03_forecast.py"],
     "04_data_science": ["04_data_science.py"],
-    "05_deep_dives": ["05a_rca.py", "05b_cohort_rfm.py", "05c_tests.py"],
+    "05_deep_dives": ["05a_rca.py", "05c_tests.py"],
 }
 
 
