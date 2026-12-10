@@ -1,0 +1,9 @@
+data/
+*.pbix
+.pbi/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+docs/HANDOFF.md
+.venv/
+__pycache__/
+docs/guide/
