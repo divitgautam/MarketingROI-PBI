@@ -1,12 +1,12 @@
 /// Paid channel that receives budget in the illustrative shift (disconnected).
 table 'Recipient Channel'
-	lineageTag: 598b4622-845f-42c7-b48a-ced172940c32
+	lineageTag: 4c76888f-8daa-474b-9068-9684be2c1cac
 
 	/// Paid channel that receives budget.
 	column Recipient
 		dataType: string
 		sortByColumn: 'Recipient Sort'
-		lineageTag: 1114c507-4e60-40cf-940f-e6f9766111a0
+		lineageTag: 90c7d37a-e62c-48f1-b73a-dc7cfcdf174a
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Recipient]
@@ -16,13 +16,13 @@ table 'Recipient Channel'
 		dataType: int64
 		formatString: 0
 		isHidden
-		lineageTag: 856ca5b4-6807-4146-9891-1ee3dbb33651
+		lineageTag: 3dcf4939-d065-45cd-934d-53c75075685b
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Recipient Sort]
 
 	partition 'Recipient Channel' = calculated
 		mode: import
-		source = DATATABLE ( "Recipient", STRING, "Recipient Sort", INTEGER, { ( "Google", 1 ), ( "Meta", 2 ), ( "TikTok", 3 ) } )
+		source = DATATABLE ( "Recipient", STRING, "Recipient Sort", INTEGER, { { "Google", 1 }, { "Meta", 2 }, { "TikTok", 3 } } )
 
 	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs": ["ENSURE_TABLES_HAVE_RELATIONSHIPS"]}

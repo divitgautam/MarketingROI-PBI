@@ -34,7 +34,7 @@ SORT_BY = {(DC, "Channel"): "Channel Sort"}
 CALC = {}
 
 # disconnected calculated tables for the Budget shift page: (name, description, DAX, [(column, dataType, format, sortBy, description)])
-PAID_ROWS = '{ ( "Google", 1 ), ( "Meta", 2 ), ( "TikTok", 3 ) }'
+PAID_ROWS = '{ { "Google", 1 }, { "Meta", 2 }, { "TikTok", 3 } }'   # DATATABLE rows use braces
 DISCONNECTED = [
     ("Donor Channel", "Paid channel that gives up budget in the illustrative shift (disconnected: a slicer, not a filter).",
      f'DATATABLE ( "Donor", STRING, "Donor Sort", INTEGER, {PAID_ROWS} )',

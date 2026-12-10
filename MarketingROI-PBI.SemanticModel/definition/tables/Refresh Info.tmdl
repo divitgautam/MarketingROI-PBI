@@ -1,14 +1,14 @@
 /// When the model was last refreshed (calculated at refresh time), for the report footer.
 table 'Refresh Info'
 	isHidden
-	lineageTag: b047c4af-c0a8-4359-bbd2-6403a22aef8e
+	lineageTag: 4592463b-ba9e-4655-8397-69f380bcc8b0
 
 	column Refreshed
 		dataType: dateTime
 		formatString: dd-mmm-yyyy
 		isHidden
 		isAvailableInMdx: false
-		lineageTag: 3ba852a1-676a-48fd-8979-be9eb3f31392
+		lineageTag: 11f1d1a8-0a8a-40c4-a47b-38412cf1d927
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Refreshed]

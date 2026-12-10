@@ -1,12 +1,12 @@
 /// One row per campaign (13). Channel, objective and the paid flag live here; every channel field in the report comes from this table. Source: data/clean/dim_campaign.csv.
 table 'Dim Campaign'
-	lineageTag: ec8baef4-b6c0-4824-b250-9a7423e43e61
+	lineageTag: a3c716b4-4b18-44c0-b2bd-460365521686
 
 	/// Campaign key, e.g. MT03.
 	column 'Campaign Id'
 		dataType: string
 		isKey
-		lineageTag: 2494fde9-bf7f-47ef-b9c4-2ead8a01833e
+		lineageTag: 563c0ffa-7163-42ab-9471-f718be55a53a
 		summarizeBy: none
 		sourceColumn: Campaign Id
 
@@ -16,7 +16,7 @@ table 'Dim Campaign'
 	/// Campaign name, e.g. Search - Brand.
 	column 'Campaign Name'
 		dataType: string
-		lineageTag: 3f8204b9-aa41-4c23-a1ff-4bd0d3c79186
+		lineageTag: f220d7f6-8457-468c-9a7e-afad0b12128b
 		summarizeBy: none
 		sourceColumn: Campaign Name
 
@@ -26,7 +26,7 @@ table 'Dim Campaign'
 	column Channel
 		dataType: string
 		sortByColumn: 'Channel Sort'
-		lineageTag: 04c33225-2296-4e1a-888f-d61107ea05fb
+		lineageTag: be9f6206-3e70-4015-a381-bce9d171e18c
 		summarizeBy: none
 		sourceColumn: Channel
 
@@ -35,7 +35,7 @@ table 'Dim Campaign'
 	/// Acquisition, Retargeting, Retention or Organic.
 	column Objective
 		dataType: string
-		lineageTag: 5731663a-655b-408a-b6b2-47915a6828b3
+		lineageTag: 5494a549-3ac1-4ef0-9450-86046d0137f1
 		summarizeBy: none
 		sourceColumn: Objective
 
@@ -44,7 +44,7 @@ table 'Dim Campaign'
 	/// TRUE for Google, Meta and TikTok: the peer set for shares and blended ROAS.
 	column 'Is Paid'
 		dataType: boolean
-		lineageTag: c137729c-5e36-4a21-8325-b5ae017dab7b
+		lineageTag: cab79bcc-0292-4fc6-8ec5-c949064d8c42
 		summarizeBy: none
 		sourceColumn: Is Paid
 
@@ -55,7 +55,7 @@ table 'Dim Campaign'
 		dataType: int64
 		formatString: 0
 		isHidden
-		lineageTag: 51faf1d3-e15e-4495-b37d-f49c1c2f6ccf
+		lineageTag: a03557cb-374f-4569-87b3-4d59fc4a82f3
 		summarizeBy: none
 		sourceColumn: Channel Sort
 
